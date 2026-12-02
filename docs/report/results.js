@@ -133,7 +133,7 @@ function slideText(N) {
   const h2v = (g) => (H[g] ? (H[g].reject ? "Rejected" : "Not rejected") : "—");
   const h4 = N.h4_first_above;
   return {
-    repo: "github.com/Aarushi190105/fairness-frontier",
+    repo: "github.com/Aarushi1901-ai/fairness-frontier",
     n_problem: "Start with what everyone already knows: you cannot have calibration and equal error rates at the same time unless base rates are equal or the model is perfect. Then the twist: those theorems talk about the exact boundary, but real systems are never exactly fair or exactly unfair. The useful question is how far from fair you are forced to be. That distance is what I measured.",
     n_axes: "Define the two axes carefully. x is the difference in precision (PPV) between the groups; y is the sum of the FPR and FNR differences. Every decision rule is one point. I allow different thresholds per group and randomisation, which is what post-processing methods do. The accuracy floor matters: without it, 'reject everyone' would be perfectly fair and useless.",
     n_hyp: "These four hypotheses and their tests were written down and committed to git before I downloaded the ACS data. That is the pre-registration. If asked why: so I could not choose tests after seeing results.",

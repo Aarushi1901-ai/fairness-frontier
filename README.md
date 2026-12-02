@@ -23,7 +23,7 @@ This project builds an empirical Pareto frontier of the trade-off between **cali
 ## Reproduce
 
 ```bash
-git clone https://github.com/Aarushi190105/fairness-frontier
+git clone https://github.com/Aarushi1901-ai/fairness-frontier
 cd fairness-frontier
 pip install -r requirements.txt
 python scripts/fetch_acs.py              # needs access to www2.census.gov (~1.5 GB download, 10 MB output)

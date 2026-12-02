@@ -13,7 +13,7 @@ const REFS = require("./refs");
 const N = JSON.parse(fs.readFileSync("/home/claude/fairness-frontier/results/numbers.json", "utf8"));
 Object.assign(N, res.extraNumbers ? res.extraNumbers(N) : {});
 N.ethics_date = "15 November 2026";
-N.repo = "https://github.com/Aarushi190105/fairness-frontier";
+N.repo = "https://github.com/Aarushi1901-ai/fairness-frontier";
 const pages = fs.existsSync("pages.json") ? JSON.parse(fs.readFileSync("pages.json", "utf8")) : {};
 
 const t = (text, o = {}) => new TextRun({ text, font: L.FONT, size: o.size || 24, bold: o.bold, italics: o.italics });

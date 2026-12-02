@@ -315,3 +315,313 @@ utc,kind,state,group_def,seed,noise,status,reason,n_test_A,n_test_B,target_auc,n
 2026-12-02T12:39:05+00:00,sweep,WY,sex,0,0.0,ok,"unmatched: gbm,rf",488,431,0.8149,3,10.0,sweep_WY_sex_s0.pkl
 2026-12-02T12:39:15+00:00,sweep,WY,sex,1,0.0,ok,"unmatched: gbm,rf,mlp",488,431,0.7875,2,9.6,sweep_WY_sex_s1.pkl
 2026-12-02T12:39:25+00:00,sweep,WY,sex,2,0.0,ok,unmatched: rf,488,431,0.7896,4,10.6,sweep_WY_sex_s2.pkl
+2026-12-02T13:39:34+00:00,sweep,MT,race,3,0.0,excluded,group B test rows 4 < 300,,,,,,sweep_MT_race_s3.pkl
+2026-12-02T13:39:36+00:00,sweep,MT,race,4,0.0,excluded,group B test rows 4 < 300,,,,,,sweep_MT_race_s4.pkl
+2026-12-02T13:39:34+00:00,sweep,AK,race,3,0.0,excluded,group B test rows 22 < 300,,,,,,sweep_AK_race_s3.pkl
+2026-12-02T13:39:36+00:00,sweep,AK,race,4,0.0,excluded,group B test rows 22 < 300,,,,,,sweep_AK_race_s4.pkl
+2026-12-02T13:39:36+00:00,sweep,AK,sex,3,0.0,ok,,588,477,0.8311,5,14.0,sweep_AK_sex_s3.pkl
+2026-12-02T13:39:36+00:00,sweep,MT,sex,3,0.0,ok,,883,756,0.7919,5,15.8,sweep_MT_sex_s3.pkl
+2026-12-02T13:39:50+00:00,sweep,AK,sex,4,0.0,ok,"unmatched: gbm,rf",588,477,0.8069,3,12.4,sweep_AK_sex_s4.pkl
+2026-12-02T13:39:52+00:00,sweep,MT,sex,4,0.0,ok,,883,756,0.8162,5,12.4,sweep_MT_sex_s4.pkl
+2026-12-02T13:40:02+00:00,sweep,AL,race,3,0.0,ok,,5090,1318,0.848,5,28.2,sweep_AL_race_s3.pkl
+2026-12-02T13:40:04+00:00,sweep,NC,race,3,0.0,ok,,11694,2573,0.8654,5,46.6,sweep_NC_race_s3.pkl
+2026-12-02T13:40:31+00:00,sweep,AL,race,4,0.0,ok,,5090,1318,0.8509,5,27.8,sweep_AL_race_s4.pkl
+2026-12-02T13:40:58+00:00,sweep,AL,sex,3,0.0,ok,,3488,3192,0.8543,5,30.8,sweep_AL_sex_s3.pkl
+2026-12-02T13:40:51+00:00,sweep,NC,race,4,0.0,ok,,11694,2573,0.865,5,55.8,sweep_NC_race_s4.pkl
+2026-12-02T13:41:29+00:00,sweep,AL,sex,4,0.0,ok,,3488,3192,0.8653,5,46.8,sweep_AL_sex_s4.pkl
+2026-12-02T13:42:16+00:00,sweep,AR,race,3,0.0,ok,,3489,429,0.8426,5,24.9,sweep_AR_race_s3.pkl
+2026-12-02T13:41:47+00:00,sweep,NC,sex,3,0.0,ok,,8024,7596,0.8719,5,105.1,sweep_NC_sex_s3.pkl
+2026-12-02T13:42:41+00:00,sweep,AR,race,4,0.0,ok,,3489,429,0.8404,5,71.9,sweep_AR_race_s4.pkl
+2026-12-02T13:43:53+00:00,sweep,AR,sex,3,0.0,ok,,2159,2018,0.8459,5,83.5,sweep_AR_sex_s3.pkl
+2026-12-02T13:43:32+00:00,sweep,NC,sex,4,0.0,ok,,8024,7596,0.8719,5,220.4,sweep_NC_sex_s4.pkl
+2026-12-02T13:47:12+00:00,sweep,ND,race,3,0.0,excluded,group B test rows 19 < 300,,,,,,sweep_ND_race_s3.pkl
+2026-12-02T13:47:12+00:00,sweep,ND,race,4,0.0,excluded,group B test rows 19 < 300,,,,,,sweep_ND_race_s4.pkl
+2026-12-02T13:45:17+00:00,sweep,AR,sex,4,0.0,ok,,2159,2018,0.8539,5,136.4,sweep_AR_sex_s4.pkl
+2026-12-02T13:47:12+00:00,sweep,ND,sex,3,0.0,ok,,742,595,0.8074,5,75.9,sweep_ND_sex_s3.pkl
+2026-12-02T13:48:28+00:00,sweep,ND,sex,4,0.0,ok,unmatched: gbm,742,595,0.7744,4,38.7,sweep_ND_sex_s4.pkl
+2026-12-02T13:49:07+00:00,sweep,NE,race,3,0.0,excluded,group B test rows 80 < 300,,,,,,sweep_NE_race_s3.pkl
+2026-12-02T13:49:07+00:00,sweep,NE,race,4,0.0,excluded,group B test rows 80 < 300,,,,,,sweep_NE_race_s4.pkl
+2026-12-02T13:49:07+00:00,sweep,NE,sex,3,0.0,ok,,1707,1529,0.8336,5,37.0,sweep_NE_sex_s3.pkl
+2026-12-02T13:49:44+00:00,sweep,NE,sex,4,0.0,ok,,1707,1529,0.8468,5,59.1,sweep_NE_sex_s4.pkl
+2026-12-02T13:50:43+00:00,sweep,NH,race,3,0.0,excluded,group B test rows 28 < 300,,,,,,sweep_NH_race_s3.pkl
+2026-12-02T13:50:43+00:00,sweep,NH,race,4,0.0,excluded,group B test rows 28 < 300,,,,,,sweep_NH_race_s4.pkl
+2026-12-02T13:50:43+00:00,sweep,NH,sex,3,0.0,ok,,1237,1153,0.8412,5,57.0,sweep_NH_sex_s3.pkl
+2026-12-02T13:47:33+00:00,sweep,AZ,race,3,0.0,ok,,7857,410,0.8701,5,252.5,sweep_AZ_race_s3.pkl
+2026-12-02T13:49:17+00:00,adv,CA,race,0,0.0,ok,,36302,2567,0.8849,5,220.0,adv_CA_race_s0.pkl
+2026-12-02T13:51:40+00:00,sweep,NH,sex,4,0.0,ok,,1237,1153,0.8546,5,100.9,sweep_NH_sex_s4.pkl
+2026-12-02T13:51:42+00:00,covdev,CA,race,0,0.0,ok,,23580,2400,0.7351,5,143.6,covdev_CA_race_s0.pkl
+2026-12-02T13:54:06+00:00,covdev,CA,race,1,0.0,ok,,23580,2400,0.7377,5,141.8,covdev_CA_race_s1.pkl
+2026-12-02T13:53:21+00:00,sweep,NJ,race,3,0.0,ok,,10494,1384,0.8757,5,197.7,sweep_NJ_race_s3.pkl
+2026-12-02T13:52:57+00:00,adv,CA,race,1,0.0,ok,,36302,2567,0.8869,5,251.3,adv_CA_race_s1.pkl
+2026-12-02T13:56:28+00:00,covdev,CA,race,2,0.0,ok,,23580,2400,0.7413,5,116.9,covdev_CA_race_s2.pkl
+2026-12-02T13:51:46+00:00,sweep,AZ,race,4,0.0,ok,,7857,410,0.8747,5,399.9,sweep_AZ_race_s4.pkl
+2026-12-02T13:56:39+00:00,sweep,NJ,race,4,0.0,ok,,10494,1384,0.8754,5,319.9,sweep_NJ_race_s4.pkl
+2026-12-02T13:57:09+00:00,adv,CA,race,2,0.0,ok,,36302,2567,0.8829,5,303.0,adv_CA_race_s2.pkl
+2026-12-02T13:58:26+00:00,sweep,AZ,sex,3,0.0,ok,,5258,4726,0.8675,5,235.9,sweep_AZ_sex_s3.pkl
+2026-12-02T13:58:25+00:00,covdev,CA,sex,0,0.0,ok,,18333,23233,0.7112,5,313.4,covdev_CA_sex_s0.pkl
+2026-12-02T14:02:22+00:00,sweep,AZ,sex,4,0.0,ok,,5258,4726,0.8745,5,170.8,sweep_AZ_sex_s4.pkl
+2026-12-02T14:05:13+00:00,sweep,CO,race,3,0.0,excluded,group B test rows 240 < 300,,,,,,sweep_CO_race_s3.pkl
+2026-12-02T14:05:13+00:00,sweep,CO,race,4,0.0,excluded,group B test rows 240 < 300,,,,,,sweep_CO_race_s4.pkl
+2026-12-02T14:01:59+00:00,sweep,NJ,sex,3,0.0,ok,,7448,6886,0.8819,5,207.9,sweep_NJ_sex_s3.pkl
+2026-12-02T14:02:12+00:00,adv,CA,race,3,0.0,ok,,36302,2567,0.8868,5,238.1,adv_CA_race_s3.pkl
+2026-12-02T14:05:13+00:00,sweep,CO,sex,3,0.0,ok,,4974,4418,0.8624,5,197.6,sweep_CO_sex_s3.pkl
+2026-12-02T14:03:38+00:00,covdev,CA,sex,1,0.0,ok,,18333,23233,0.7199,5,295.9,covdev_CA_sex_s1.pkl
+2026-12-02T14:05:27+00:00,sweep,NJ,sex,4,0.0,ok,,7448,6886,0.881,5,210.3,sweep_NJ_sex_s4.pkl
+2026-12-02T14:08:58+00:00,sweep,NM,race,3,0.0,excluded,group B test rows 52 < 300,,,,,,sweep_NM_race_s3.pkl
+2026-12-02T14:08:58+00:00,sweep,NM,race,4,0.0,excluded,group B test rows 52 < 300,,,,,,sweep_NM_race_s4.pkl
+2026-12-02T14:08:58+00:00,sweep,NM,sex,3,0.0,ok,,1354,1260,0.854,5,94.7,sweep_NM_sex_s3.pkl
+2026-12-02T14:06:10+00:00,adv,CA,race,4,0.0,ok,,36302,2567,0.8863,5,266.9,adv_CA_race_s4.pkl
+2026-12-02T14:10:33+00:00,sweep,NM,sex,4,0.0,ok,,1354,1260,0.8242,5,68.3,sweep_NM_sex_s4.pkl
+2026-12-02T14:08:31+00:00,sweep,CO,sex,4,0.0,ok,,4974,4418,0.8627,5,192.3,sweep_CO_sex_s4.pkl
+2026-12-02T14:11:41+00:00,sweep,NV,race,3,0.0,ok,,3004,310,0.8203,5,57.5,sweep_NV_race_s3.pkl
+2026-12-02T14:08:34+00:00,covdev,CA,sex,2,0.0,ok,,18333,23233,0.7182,5,258.9,covdev_CA_sex_s2.pkl
+2026-12-02T14:12:53+00:00,cov,AK,race,0,0.0,excluded,group B test rows 15 < 300,,,,,,cov_AK_race_s0.pkl
+2026-12-02T14:12:53+00:00,cov,AK,sex,0,0.0,ok,,349,363,0.7178,5,15.4,cov_AK_sex_s0.pkl
+2026-12-02T14:13:09+00:00,cov,AL,race,0,0.0,ok,,3791,1476,0.8202,5,41.9,cov_AL_race_s0.pkl
+2026-12-02T14:11:43+00:00,sweep,CT,race,3,0.0,ok,,4848,468,0.866,5,145.7,sweep_CT_race_s3.pkl
+2026-12-02T14:10:37+00:00,adv,CA,sex,0,0.0,ok,,30994,27706,0.8852,5,232.4,adv_CA_sex_s0.pkl
+2026-12-02T14:12:39+00:00,sweep,NV,race,4,0.0,ok,,3004,310,0.8319,5,111.3,sweep_NV_race_s4.pkl
+2026-12-02T14:13:51+00:00,cov,AL,sex,0,0.0,ok,,2314,3243,0.8309,5,43.1,cov_AL_sex_s0.pkl
+2026-12-02T14:14:34+00:00,cov,AR,race,0,0.0,ok,,2760,521,0.747,5,24.1,cov_AR_race_s0.pkl
+2026-12-02T14:14:58+00:00,cov,AR,sex,0,0.0,ok,,1553,1997,0.7715,5,40.2,cov_AR_sex_s0.pkl
+2026-12-02T14:14:30+00:00,sweep,NV,sex,3,0.0,ok,,2342,2099,0.8432,5,91.4,sweep_NV_sex_s3.pkl
+2026-12-02T14:14:09+00:00,sweep,CT,race,4,0.0,ok,,4848,468,0.8706,5,139.3,sweep_CT_race_s4.pkl
+2026-12-02T14:15:38+00:00,cov,AZ,race,0,0.0,ok,,5367,361,0.7535,5,61.1,cov_AZ_race_s0.pkl
+2026-12-02T14:16:39+00:00,cov,AZ,sex,0,0.0,ok,,3374,4122,0.7485,5,47.1,cov_AZ_sex_s0.pkl
+2026-12-02T14:17:27+00:00,cov,CO,race,0,0.0,excluded,group B test rows 196 < 300,,,,,,cov_CO_race_s0.pkl
+2026-12-02T14:16:02+00:00,sweep,NV,sex,4,0.0,ok,,2342,2099,0.8423,5,102.5,sweep_NV_sex_s4.pkl
+2026-12-02T14:14:29+00:00,adv,CA,sex,1,0.0,ok,,30994,27706,0.8829,5,242.5,adv_CA_sex_s1.pkl
+2026-12-02T14:17:27+00:00,cov,CO,sex,0,0.0,ok,,2262,3028,0.7493,5,77.3,cov_CO_sex_s0.pkl
+2026-12-02T14:16:28+00:00,sweep,CT,sex,3,0.0,ok,,3013,2921,0.878,5,150.9,sweep_CT_sex_s3.pkl
+2026-12-02T14:18:44+00:00,cov,CT,race,0,0.0,ok,unmatched: rf,2436,398,0.8102,4,101.2,cov_CT_race_s0.pkl
+2026-12-02T14:18:59+00:00,sweep,CT,sex,4,0.0,ok,,3013,2921,0.8833,5,122.0,sweep_CT_sex_s4.pkl
+2026-12-02T14:21:01+00:00,sweep,DE,race,3,0.0,excluded,group B test rows 227 < 300,,,,,,sweep_DE_race_s3.pkl
+2026-12-02T14:21:02+00:00,sweep,DE,race,4,0.0,excluded,group B test rows 227 < 300,,,,,,sweep_DE_race_s4.pkl
+2026-12-02T14:20:25+00:00,cov,CT,sex,0,0.0,ok,,1455,1907,0.8092,5,78.8,cov_CT_sex_s0.pkl
+2026-12-02T14:21:44+00:00,cov,DE,race,0,0.0,excluded,group B test rows 185 < 300,,,,,,cov_DE_race_s0.pkl
+2026-12-02T14:21:02+00:00,sweep,DE,sex,3,0.0,ok,,714,701,0.8398,5,45.9,sweep_DE_sex_s3.pkl
+2026-12-02T14:18:32+00:00,adv,CA,sex,2,0.0,ok,,30994,27706,0.8853,5,211.1,adv_CA_sex_s2.pkl
+2026-12-02T14:21:44+00:00,cov,DE,sex,0,0.0,ok,,356,505,0.7659,5,22.7,cov_DE_sex_s0.pkl
+2026-12-02T14:21:48+00:00,sweep,DE,sex,4,0.0,ok,,714,701,0.8371,5,43.0,sweep_DE_sex_s4.pkl
+2026-12-02T14:22:07+00:00,cov,FL,race,0,0.0,ok,,15802,3481,0.7752,5,99.9,cov_FL_race_s0.pkl
+2026-12-02T14:17:44+00:00,sweep,NY,race,3,0.0,ok,,22099,3493,0.8705,5,407.5,sweep_NY_race_s3.pkl
+2026-12-02T14:23:47+00:00,cov,FL,sex,0,0.0,ok,,9435,11955,0.7819,5,90.7,cov_FL_sex_s0.pkl
+2026-12-02T14:25:17+00:00,cov,GA,race,0,0.0,ok,,6744,3433,0.793,5,50.5,cov_GA_race_s0.pkl
+2026-12-02T14:22:03+00:00,adv,CA,sex,3,0.0,ok,,30994,27706,0.8901,5,252.1,adv_CA_sex_s3.pkl
+2026-12-02T14:22:31+00:00,sweep,FL,race,3,0.0,ok,,23765,3459,0.8628,5,246.0,sweep_FL_race_s3.pkl
+2026-12-02T14:26:08+00:00,cov,GA,sex,0,0.0,ok,,4865,6445,0.8135,5,76.8,cov_GA_sex_s0.pkl
+2026-12-02T14:27:25+00:00,cov,HI,race,0,0.0,excluded,group B test rows 32 < 300,,,,,,cov_HI_race_s0.pkl
+2026-12-02T14:27:25+00:00,cov,HI,sex,0,0.0,ok,,650,748,0.7837,5,16.8,cov_HI_sex_s0.pkl
+2026-12-02T14:27:41+00:00,cov,IA,race,0,0.0,excluded,group B test rows 111 < 300,,,,,,cov_IA_race_s0.pkl
+2026-12-02T14:27:42+00:00,cov,IA,sex,0,0.0,ok,,1305,1767,0.7855,5,49.7,cov_IA_sex_s0.pkl
+2026-12-02T14:28:31+00:00,cov,ID,race,0,0.0,excluded,group B test rows 14 < 300,,,,,,cov_ID_race_s0.pkl
+2026-12-02T14:28:31+00:00,cov,ID,sex,0,0.0,ok,,727,1054,0.7926,5,31.6,cov_ID_sex_s0.pkl
+2026-12-02T14:26:37+00:00,sweep,FL,race,4,0.0,ok,,23765,3459,0.8678,5,190.9,sweep_FL_race_s4.pkl
+2026-12-02T14:24:32+00:00,sweep,NY,race,4,0.0,ok,,22099,3493,0.8684,5,345.2,sweep_NY_race_s4.pkl
+2026-12-02T14:29:03+00:00,cov,IL,race,0,0.0,ok,,9460,1725,0.7813,5,74.8,cov_IL_race_s0.pkl
+2026-12-02T14:26:15+00:00,adv,CA,sex,4,0.0,ok,,30994,27706,0.8834,5,252.2,adv_CA_sex_s4.pkl
+2026-12-02T14:30:18+00:00,cov,IL,sex,0,0.0,ok,,5375,7473,0.7929,5,63.9,cov_IL_sex_s0.pkl
+2026-12-02T14:31:22+00:00,cov,IN,race,0,0.0,ok,,6117,641,0.7899,5,53.9,cov_IN_race_s0.pkl
+2026-12-02T14:32:16+00:00,cov,IN,sex,0,0.0,ok,,3046,4253,0.7898,5,73.3,cov_IN_sex_s0.pkl
+2026-12-02T14:33:29+00:00,cov,KS,race,0,0.0,excluded,group B test rows 177 < 300,,,,,,cov_KS_race_s0.pkl
+2026-12-02T14:33:29+00:00,cov,KS,sex,0,0.0,ok,,1321,1752,0.7859,5,62.7,cov_KS_sex_s0.pkl
+2026-12-02T14:34:32+00:00,cov,KY,race,0,0.0,ok,,4520,384,0.8018,5,59.9,cov_KY_race_s0.pkl
+2026-12-02T14:29:48+00:00,sweep,FL,sex,3,0.0,ok,,15247,14430,0.8672,5,348.9,sweep_FL_sex_s3.pkl
+2026-12-02T14:35:32+00:00,cov,KY,sex,0,0.0,ok,,2276,2873,0.7972,5,70.8,cov_KY_sex_s0.pkl
+2026-12-02T14:36:42+00:00,cov,LA,race,0,0.0,ok,,2981,1741,0.7592,5,64.7,cov_LA_race_s0.pkl
+2026-12-02T14:37:47+00:00,cov,LA,sex,0,0.0,ok,,2144,2920,0.7798,5,64.9,cov_LA_sex_s0.pkl
+2026-12-02T14:30:17+00:00,sweep,NY,sex,3,0.0,ok,,15653,15253,0.8688,5,532.6,sweep_NY_sex_s3.pkl
+2026-12-02T14:38:52+00:00,cov,MA,race,0,0.0,ok,,4945,545,0.7772,5,66.5,cov_MA_race_s0.pkl
+2026-12-02T14:39:59+00:00,cov,MA,sex,0,0.0,ok,,2849,3748,0.7952,5,88.0,cov_MA_sex_s0.pkl
+2026-12-02T14:35:37+00:00,sweep,FL,sex,4,0.0,ok,,15247,14430,0.8661,5,351.1,sweep_FL_sex_s4.pkl
+2026-12-02T14:41:27+00:00,cov,MD,race,0,0.0,ok,,2993,1558,0.7871,5,62.9,cov_MD_race_s0.pkl
+2026-12-02T14:42:30+00:00,cov,MD,sex,0,0.0,ok,,2344,3064,0.7577,5,95.9,cov_MD_sex_s0.pkl
+2026-12-02T14:44:05+00:00,cov,ME,race,0,0.0,excluded,group B test rows 24 < 300,,,,,,cov_ME_race_s0.pkl
+2026-12-02T14:44:05+00:00,cov,ME,sex,0,0.0,ok,unmatched: mlp,587,767,0.803,4,45.2,cov_ME_sex_s0.pkl
+2026-12-02T14:44:51+00:00,cov,MI,race,0,0.0,ok,,8654,1242,0.7713,5,72.0,cov_MI_race_s0.pkl
+2026-12-02T14:46:03+00:00,cov,MI,sex,0,0.0,ok,unmatched: mlp,4616,6074,0.7836,4,72.1,cov_MI_sex_s0.pkl
+2026-12-02T14:47:15+00:00,cov,MN,race,0,0.0,excluded,group B test rows 247 < 300,,,,,,cov_MN_race_s0.pkl
+2026-12-02T14:39:10+00:00,sweep,NY,sex,4,0.0,ok,,15653,15253,0.8728,5,498.2,sweep_NY_sex_s4.pkl
+2026-12-02T14:47:15+00:00,cov,MN,sex,0,0.0,ok,unmatched: gbm,2100,2806,0.7668,4,74.1,cov_MN_sex_s0.pkl
+2026-12-02T14:48:29+00:00,cov,MO,race,0,0.0,ok,,5663,660,0.82,5,72.8,cov_MO_race_s0.pkl
+2026-12-02T14:41:28+00:00,sweep,GA,race,3,0.0,ok,,10333,3645,0.8755,5,518.5,sweep_GA_race_s3.pkl
+2026-12-02T14:49:42+00:00,cov,MO,sex,0,0.0,ok,,2926,3772,0.8201,5,39.0,cov_MO_sex_s0.pkl
+2026-12-02T14:50:21+00:00,cov,MS,race,0,0.0,ok,,1922,1472,0.829,5,11.6,cov_MS_race_s0.pkl
+2026-12-02T14:50:33+00:00,cov,MS,sex,0,0.0,ok,unmatched: mlp,1516,2034,0.8199,4,52.2,cov_MS_sex_s0.pkl
+2026-12-02T14:51:25+00:00,cov,MT,race,0,0.0,excluded,group B test rows 4 < 300,,,,,,cov_MT_race_s0.pkl
+2026-12-02T14:51:25+00:00,cov,MT,sex,0,0.0,ok,,454,601,0.7073,5,25.9,cov_MT_sex_s0.pkl
+2026-12-02T14:51:51+00:00,cov,NC,race,0,0.0,ok,,7440,2450,0.8048,5,55.5,cov_NC_race_s0.pkl
+2026-12-02T14:50:07+00:00,sweep,GA,race,4,0.0,ok,,10333,3645,0.8782,5,251.2,sweep_GA_race_s4.pkl
+2026-12-02T14:52:46+00:00,cov,NC,sex,0,0.0,ok,unmatched: mlp,4748,6407,0.8227,4,105.2,cov_NC_sex_s0.pkl
+2026-12-02T14:54:31+00:00,cov,ND,race,0,0.0,excluded,group B test rows 14 < 300,,,,,,cov_ND_race_s0.pkl
+2026-12-02T14:54:31+00:00,cov,ND,sex,0,0.0,ok,unmatched: gbm,282,396,0.7317,4,50.4,cov_ND_sex_s0.pkl
+2026-12-02T14:55:22+00:00,cov,NE,race,0,0.0,excluded,group B test rows 71 < 300,,,,,,cov_NE_race_s0.pkl
+2026-12-02T14:47:28+00:00,sweep,OH,race,3,0.0,ok,,16220,1557,0.8709,5,499.9,sweep_OH_race_s3.pkl
+2026-12-02T14:55:22+00:00,cov,NE,sex,0,0.0,ok,,817,1082,0.7858,5,41.7,cov_NE_sex_s0.pkl
+2026-12-02T14:56:03+00:00,cov,NH,race,0,0.0,excluded,group B test rows 33 < 300,,,,,,cov_NH_race_s0.pkl
+2026-12-02T14:56:04+00:00,cov,NH,sex,0,0.0,ok,,525,749,0.7911,5,7.4,cov_NH_sex_s0.pkl
+2026-12-02T14:54:18+00:00,sweep,GA,sex,3,0.0,ok,,7914,7361,0.8725,5,270.8,sweep_GA_sex_s3.pkl
+2026-12-02T14:56:11+00:00,cov,NJ,race,0,0.0,ok,,5418,1141,0.7839,5,187.7,cov_NJ_race_s0.pkl
+2026-12-02T14:59:19+00:00,cov,NJ,sex,0,0.0,ok,,3527,4756,0.7804,5,47.4,cov_NJ_sex_s0.pkl
+2026-12-02T15:00:06+00:00,cov,NM,race,0,0.0,excluded,group B test rows 50 < 300,,,,,,cov_NM_race_s0.pkl
+2026-12-02T15:00:06+00:00,cov,NM,sex,0,0.0,ok,,1057,1251,0.7347,5,34.0,cov_NM_sex_s0.pkl
+2026-12-02T15:00:40+00:00,cov,NV,race,0,0.0,excluded,group B test rows 276 < 300,,,,,,cov_NV_race_s0.pkl
+2026-12-02T15:00:40+00:00,cov,NV,sex,0,0.0,ok,,1359,1701,0.7702,5,35.6,cov_NV_sex_s0.pkl
+2026-12-02T15:01:16+00:00,cov,NY,race,0,0.0,ok,,12667,3100,0.747,5,95.1,cov_NY_race_s0.pkl
+2026-12-02T14:58:49+00:00,sweep,GA,sex,4,0.0,ok,,7914,7361,0.8735,5,297.2,sweep_GA_sex_s4.pkl
+2026-12-02T15:03:46+00:00,sweep,HI,race,3,0.0,excluded,group B test rows 47 < 300,,,,,,sweep_HI_race_s3.pkl
+2026-12-02T15:03:46+00:00,sweep,HI,race,4,0.0,excluded,group B test rows 47 < 300,,,,,,sweep_HI_race_s4.pkl
+2026-12-02T14:55:48+00:00,sweep,OH,race,4,0.0,ok,,16220,1557,0.8739,5,506.6,sweep_OH_race_s4.pkl
+2026-12-02T15:02:51+00:00,cov,NY,sex,0,0.0,ok,,8895,11371,0.7413,5,128.6,cov_NY_sex_s0.pkl
+2026-12-02T15:05:00+00:00,cov,OH,race,0,0.0,ok,,10052,1519,0.7925,5,46.1,cov_OH_race_s0.pkl
+2026-12-02T15:03:46+00:00,sweep,HI,sex,3,0.0,ok,,1222,1098,0.8458,5,134.1,sweep_HI_sex_s3.pkl
+2026-12-02T15:04:15+00:00,sweep,OH,sex,3,0.0,ok,,9666,8975,0.8704,5,216.4,sweep_OH_sex_s3.pkl
+2026-12-02T15:05:46+00:00,cov,OH,sex,0,0.0,ok,,5301,7057,0.7965,5,159.2,cov_OH_sex_s0.pkl
+2026-12-02T15:06:00+00:00,sweep,HI,sex,4,0.0,ok,,1222,1098,0.843,5,176.3,sweep_HI_sex_s4.pkl
+2026-12-02T15:08:57+00:00,sweep,IA,race,3,0.0,excluded,group B test rows 89 < 300,,,,,,sweep_IA_race_s3.pkl
+2026-12-02T15:08:57+00:00,sweep,IA,race,4,0.0,excluded,group B test rows 89 < 300,,,,,,sweep_IA_race_s4.pkl
+2026-12-02T15:08:25+00:00,cov,OK,race,0,0.0,ok,,3065,317,0.79,5,72.5,cov_OK_race_s0.pkl
+2026-12-02T15:09:37+00:00,cov,OK,sex,0,0.0,ok,,1956,2499,0.7843,5,69.3,cov_OK_sex_s0.pkl
+2026-12-02T15:10:47+00:00,cov,OR,race,0,0.0,excluded,group B test rows 85 < 300,,,,,,cov_OR_race_s0.pkl
+2026-12-02T15:10:47+00:00,cov,OR,sex,0,0.0,ok,,1873,2402,0.7344,5,142.7,cov_OR_sex_s0.pkl
+2026-12-02T15:08:57+00:00,sweep,IA,sex,3,0.0,ok,,2805,2517,0.8393,5,275.5,sweep_IA_sex_s3.pkl
+2026-12-02T15:13:10+00:00,cov,PA,race,0,0.0,ok,,10946,1211,0.791,5,39.3,cov_PA_race_s0.pkl
+2026-12-02T15:07:51+00:00,sweep,OH,sex,4,0.0,ok,,9666,8975,0.8731,5,394.6,sweep_OH_sex_s4.pkl
+2026-12-02T15:14:26+00:00,sweep,OK,race,3,0.0,excluded,group B test rows 290 < 300,,,,,,sweep_OK_race_s3.pkl
+2026-12-02T15:14:26+00:00,sweep,OK,race,4,0.0,excluded,group B test rows 290 < 300,,,,,,sweep_OK_race_s4.pkl
+2026-12-02T15:13:49+00:00,cov,PA,sex,0,0.0,ok,,5607,7616,0.7905,5,106.8,cov_PA_sex_s0.pkl
+2026-12-02T15:15:36+00:00,cov,RI,race,0,0.0,excluded,group B test rows 70 < 300,,,,,,cov_RI_race_s0.pkl
+2026-12-02T15:13:32+00:00,sweep,IA,sex,4,0.0,ok,,2805,2517,0.8395,5,149.4,sweep_IA_sex_s4.pkl
+2026-12-02T15:16:02+00:00,sweep,ID,race,3,0.0,excluded,group B test rows 14 < 300,,,,,,sweep_ID_race_s3.pkl
+2026-12-02T15:16:02+00:00,sweep,ID,race,4,0.0,excluded,group B test rows 14 < 300,,,,,,sweep_ID_race_s4.pkl
+2026-12-02T15:15:36+00:00,cov,RI,sex,0,0.0,ok,unmatched: rf,409,588,0.7914,4,34.2,cov_RI_sex_s0.pkl
+2026-12-02T15:14:26+00:00,sweep,OK,sex,3,0.0,ok,,2846,2531,0.8366,5,144.8,sweep_OK_sex_s3.pkl
+2026-12-02T15:16:10+00:00,cov,SC,race,0,0.0,ok,,3677,1549,0.7859,5,131.3,cov_SC_race_s0.pkl
+2026-12-02T15:16:02+00:00,sweep,ID,sex,3,0.0,ok,unmatched: mlp,1351,1128,0.8484,4,156.4,sweep_ID_sex_s3.pkl
+2026-12-02T15:18:21+00:00,cov,SC,sex,0,0.0,ok,,2403,3206,0.7874,5,54.0,cov_SC_sex_s0.pkl
+2026-12-02T15:19:15+00:00,cov,SD,race,0,0.0,excluded,group B test rows 14 < 300,,,,,,cov_SD_race_s0.pkl
+2026-12-02T15:19:15+00:00,cov,SD,sex,0,0.0,ok,"unmatched: gbm,rf",364,493,0.7621,3,8.6,cov_SD_sex_s0.pkl
+2026-12-02T15:18:38+00:00,sweep,ID,sex,4,0.0,ok,,1351,1128,0.8349,5,65.3,sweep_ID_sex_s4.pkl
+2026-12-02T15:16:51+00:00,sweep,OK,sex,4,0.0,ok,,2846,2531,0.837,5,183.2,sweep_OK_sex_s4.pkl
+2026-12-02T15:19:54+00:00,sweep,OR,race,3,0.0,excluded,group B test rows 93 < 300,,,,,,sweep_OR_race_s3.pkl
+2026-12-02T15:19:54+00:00,sweep,OR,race,4,0.0,excluded,group B test rows 93 < 300,,,,,,sweep_OR_race_s4.pkl
+2026-12-02T15:19:24+00:00,cov,TN,race,0,0.0,ok,,6027,1169,0.7705,5,89.6,cov_TN_race_s0.pkl
+2026-12-02T15:20:53+00:00,cov,TN,sex,0,0.0,ok,,3235,4415,0.7726,5,21.8,cov_TN_sex_s0.pkl
+2026-12-02T15:19:54+00:00,sweep,OR,sex,3,0.0,ok,,3436,3139,0.8674,5,213.2,sweep_OR_sex_s3.pkl
+2026-12-02T15:21:15+00:00,cov,TX,race,0,0.0,ok,,21865,3358,0.7881,5,170.1,cov_TX_race_s0.pkl
+2026-12-02T15:24:05+00:00,cov,TX,sex,0,0.0,ok,,12639,17040,0.7724,5,44.4,cov_TX_sex_s0.pkl
+2026-12-02T15:24:50+00:00,cov,UT,race,0,0.0,excluded,group B test rows 36 < 300,,,,,,cov_UT_race_s0.pkl
+2026-12-02T15:24:50+00:00,cov,UT,sex,0,0.0,ok,,1301,2174,0.7833,5,23.8,cov_UT_sex_s0.pkl
+2026-12-02T15:23:28+00:00,sweep,OR,sex,4,0.0,ok,,3436,3139,0.8662,5,126.2,sweep_OR_sex_s4.pkl
+2026-12-02T15:25:14+00:00,cov,VA,race,0,0.0,ok,,5562,1599,0.8012,5,31.1,cov_VA_race_s0.pkl
+2026-12-02T15:25:45+00:00,cov,VA,sex,0,0.0,ok,,3468,4788,0.8181,5,37.5,cov_VA_sex_s0.pkl
+2026-12-02T15:26:22+00:00,cov,VT,race,0,0.0,excluded,group B test rows 8 < 300,,,,,,cov_VT_race_s0.pkl
+2026-12-02T15:26:22+00:00,cov,VT,sex,0,0.0,ok,unmatched: mlp,289,331,0.731,4,6.2,cov_VT_sex_s0.pkl
+2026-12-02T15:26:28+00:00,cov,WA,race,0,0.0,excluded,group B test rows 278 < 300,,,,,,cov_WA_race_s0.pkl
+2026-12-02T15:26:28+00:00,cov,WA,sex,0,0.0,ok,,3021,4272,0.781,5,45.2,cov_WA_sex_s0.pkl
+2026-12-02T15:19:44+00:00,sweep,IL,race,3,0.0,ok,,16290,1703,0.8726,5,486.5,sweep_IL_race_s3.pkl
+2026-12-02T15:27:14+00:00,cov,WI,race,0,0.0,ok,,4858,315,0.7935,5,47.4,cov_WI_race_s0.pkl
+2026-12-02T15:28:01+00:00,cov,WI,sex,0,0.0,ok,,2395,3201,0.7886,5,28.5,cov_WI_sex_s0.pkl
+2026-12-02T15:28:29+00:00,cov,WV,race,0,0.0,excluded,group B test rows 94 < 300,,,,,,cov_WV_race_s0.pkl
+2026-12-02T15:28:29+00:00,cov,WV,sex,0,0.0,ok,,946,1196,0.785,5,36.3,cov_WV_sex_s0.pkl
+2026-12-02T15:29:06+00:00,cov,WY,race,0,0.0,excluded,group B test rows 3 < 300,,,,,,cov_WY_race_s0.pkl
+2026-12-02T15:29:06+00:00,cov,WY,sex,0,0.0,ok,"unmatched: rf,mlp",222,348,0.7853,3,29.3,cov_WY_sex_s0.pkl
+2026-12-02T15:25:34+00:00,sweep,PA,race,3,0.0,ok,,18163,1172,0.8727,5,293.3,sweep_PA_race_s3.pkl
+2026-12-02T15:27:50+00:00,sweep,IL,race,4,0.0,ok,,16290,1703,0.8769,5,192.6,sweep_IL_race_s4.pkl
+2026-12-02T15:31:03+00:00,sweep,IL,sex,3,0.0,ok,,10379,9726,0.8777,5,57.3,sweep_IL_sex_s3.pkl
+2026-12-02T15:30:27+00:00,sweep,PA,race,4,0.0,ok,,18163,1172,0.8752,5,109.6,sweep_PA_race_s4.pkl
+2026-12-02T15:32:00+00:00,sweep,IL,sex,4,0.0,ok,,10379,9726,0.8754,5,68.0,sweep_IL_sex_s4.pkl
+2026-12-02T15:32:17+00:00,sweep,PA,sex,3,0.0,ok,,10644,9848,0.8719,5,72.6,sweep_PA_sex_s3.pkl
+2026-12-02T15:33:29+00:00,sweep,PA,sex,4,0.0,ok,,10644,9848,0.872,5,52.2,sweep_PA_sex_s4.pkl
+2026-12-02T15:34:22+00:00,sweep,RI,race,3,0.0,excluded,group B test rows 83 < 300,,,,,,sweep_RI_race_s3.pkl
+2026-12-02T15:34:22+00:00,sweep,RI,race,4,0.0,excluded,group B test rows 83 < 300,,,,,,sweep_RI_race_s4.pkl
+2026-12-02T15:33:08+00:00,sweep,IN,race,3,0.0,ok,,9329,623,0.8689,5,77.3,sweep_IN_race_s3.pkl
+2026-12-02T15:34:22+00:00,sweep,RI,sex,3,0.0,ok,,855,858,0.8533,5,13.4,sweep_RI_sex_s3.pkl
+2026-12-02T15:34:35+00:00,sweep,RI,sex,4,0.0,ok,"unmatched: gbm,rf",855,858,0.8265,3,28.5,sweep_RI_sex_s4.pkl
+2026-12-02T15:35:04+00:00,sweep,SC,race,3,0.0,ok,,5549,1516,0.8572,5,29.0,sweep_SC_race_s3.pkl
+2026-12-02T15:35:33+00:00,sweep,SC,race,4,0.0,ok,,5549,1516,0.858,5,29.7,sweep_SC_race_s4.pkl
+2026-12-02T15:34:26+00:00,sweep,IN,race,4,0.0,ok,,9329,623,0.862,5,112.3,sweep_IN_race_s4.pkl
+2026-12-02T15:36:02+00:00,sweep,SC,sex,3,0.0,ok,,3785,3679,0.863,5,38.2,sweep_SC_sex_s3.pkl
+2026-12-02T15:36:18+00:00,sweep,IN,sex,3,0.0,ok,,5510,4997,0.8603,5,39.9,sweep_IN_sex_s3.pkl
+2026-12-02T15:36:41+00:00,sweep,SC,sex,4,0.0,ok,,3785,3679,0.8598,5,32.3,sweep_SC_sex_s4.pkl
+2026-12-02T15:37:13+00:00,sweep,SD,race,3,0.0,excluded,group B test rows 14 < 300,,,,,,sweep_SD_race_s3.pkl
+2026-12-02T15:37:13+00:00,sweep,SD,race,4,0.0,excluded,group B test rows 14 < 300,,,,,,sweep_SD_race_s4.pkl
+2026-12-02T15:37:13+00:00,sweep,SD,sex,3,0.0,ok,,761,708,0.8028,5,14.2,sweep_SD_sex_s3.pkl
+2026-12-02T15:37:27+00:00,sweep,SD,sex,4,0.0,ok,unmatched: gbm,761,708,0.7855,4,14.4,sweep_SD_sex_s4.pkl
+2026-12-02T15:36:58+00:00,sweep,IN,sex,4,0.0,ok,,5510,4997,0.8597,5,44.5,sweep_IN_sex_s4.pkl
+2026-12-02T15:37:42+00:00,sweep,KS,race,3,0.0,excluded,group B test rows 185 < 300,,,,,,sweep_KS_race_s3.pkl
+2026-12-02T15:37:42+00:00,sweep,KS,race,4,0.0,excluded,group B test rows 185 < 300,,,,,,sweep_KS_race_s4.pkl
+2026-12-02T15:37:42+00:00,sweep,KS,sex,3,0.0,ok,,2525,2220,0.8515,5,30.2,sweep_KS_sex_s3.pkl
+2026-12-02T15:38:13+00:00,sweep,KS,sex,4,0.0,ok,,2525,2220,0.8516,5,28.0,sweep_KS_sex_s4.pkl
+2026-12-02T15:37:42+00:00,sweep,TN,race,3,0.0,ok,,8525,1215,0.8593,5,104.2,sweep_TN_race_s3.pkl
+2026-12-02T15:38:41+00:00,sweep,KY,race,3,0.0,ok,,5960,387,0.8546,5,85.5,sweep_KY_race_s3.pkl
+2026-12-02T15:39:26+00:00,sweep,TN,race,4,0.0,ok,,8525,1215,0.859,5,78.1,sweep_TN_race_s4.pkl
+2026-12-02T15:40:44+00:00,sweep,TN,sex,3,0.0,ok,,5290,4910,0.8611,5,27.8,sweep_TN_sex_s3.pkl
+2026-12-02T15:40:06+00:00,sweep,KY,race,4,0.0,ok,,5960,387,0.8555,5,69.4,sweep_KY_race_s4.pkl
+2026-12-02T15:41:16+00:00,sweep,KY,sex,3,0.0,ok,,3444,3158,0.8516,5,32.2,sweep_KY_sex_s3.pkl
+2026-12-02T15:41:12+00:00,sweep,TN,sex,4,0.0,ok,,5290,4910,0.8638,5,38.9,sweep_TN_sex_s4.pkl
+2026-12-02T15:41:48+00:00,sweep,KY,sex,4,0.0,ok,,3444,3158,0.851,5,56.1,sweep_KY_sex_s4.pkl
+2026-12-02T15:42:44+00:00,sweep,LA,race,3,0.0,ok,,4395,1457,0.8588,5,26.8,sweep_LA_race_s3.pkl
+2026-12-02T15:43:11+00:00,sweep,LA,race,4,0.0,ok,,4395,1457,0.846,5,23.6,sweep_LA_race_s4.pkl
+2026-12-02T15:43:34+00:00,sweep,LA,sex,3,0.0,ok,,3143,3057,0.84,5,20.6,sweep_LA_sex_s3.pkl
+2026-12-02T15:41:51+00:00,sweep,TX,race,3,0.0,ok,,31750,3759,0.8753,5,131.4,sweep_TX_race_s3.pkl
+2026-12-02T15:43:55+00:00,sweep,LA,sex,4,0.0,ok,,3143,3057,0.8323,5,22.9,sweep_LA_sex_s4.pkl
+2026-12-02T15:44:18+00:00,sweep,MA,race,3,0.0,ok,,9902,680,0.884,5,65.5,sweep_MA_race_s3.pkl
+2026-12-02T15:44:02+00:00,sweep,TX,race,4,0.0,ok,,31750,3759,0.8723,5,96.5,sweep_TX_race_s4.pkl
+2026-12-02T15:45:23+00:00,sweep,MA,race,4,0.0,ok,,9902,680,0.873,5,64.6,sweep_MA_race_s4.pkl
+2026-12-02T15:45:39+00:00,sweep,TX,sex,3,0.0,ok,,21668,19109,0.8753,5,55.3,sweep_TX_sex_s3.pkl
+2026-12-02T15:46:28+00:00,sweep,MA,sex,3,0.0,ok,,6063,5971,0.8829,5,58.0,sweep_MA_sex_s3.pkl
+2026-12-02T15:46:34+00:00,sweep,TX,sex,4,0.0,ok,,21668,19109,0.8745,5,61.8,sweep_TX_sex_s4.pkl
+2026-12-02T15:47:36+00:00,sweep,UT,race,3,0.0,excluded,group B test rows 42 < 300,,,,,,sweep_UT_race_s3.pkl
+2026-12-02T15:47:36+00:00,sweep,UT,race,4,0.0,excluded,group B test rows 42 < 300,,,,,,sweep_UT_race_s4.pkl
+2026-12-02T15:47:36+00:00,sweep,UT,sex,3,0.0,ok,,2645,2257,0.8697,5,34.2,sweep_UT_sex_s3.pkl
+2026-12-02T15:47:26+00:00,sweep,MA,sex,4,0.0,ok,,6063,5971,0.8807,5,54.8,sweep_MA_sex_s4.pkl
+2026-12-02T15:48:10+00:00,sweep,UT,sex,4,0.0,ok,,2645,2257,0.8663,5,17.8,sweep_UT_sex_s4.pkl
+2026-12-02T15:48:21+00:00,sweep,MD,race,3,0.0,ok,,6301,2328,0.8783,5,39.5,sweep_MD_race_s3.pkl
+2026-12-02T15:48:28+00:00,sweep,VA,race,3,0.0,ok,,10216,1994,0.8856,5,37.2,sweep_VA_race_s3.pkl
+2026-12-02T15:49:05+00:00,sweep,VA,race,4,0.0,ok,,10216,1994,0.8876,5,38.8,sweep_VA_race_s4.pkl
+2026-12-02T15:49:00+00:00,sweep,MD,race,4,0.0,ok,,6301,2328,0.8763,5,61.9,sweep_MD_race_s4.pkl
+2026-12-02T15:49:44+00:00,sweep,VA,sex,3,0.0,ok,,7149,6693,0.8836,5,48.0,sweep_VA_sex_s3.pkl
+2026-12-02T15:50:02+00:00,sweep,MD,sex,3,0.0,ok,,4985,4928,0.8908,5,64.3,sweep_MD_sex_s3.pkl
+2026-12-02T15:50:32+00:00,sweep,VA,sex,4,0.0,ok,,7149,6693,0.886,5,49.5,sweep_VA_sex_s4.pkl
+2026-12-02T15:51:22+00:00,sweep,VT,race,3,0.0,excluded,group B test rows 8 < 300,,,,,,sweep_VT_race_s3.pkl
+2026-12-02T15:51:22+00:00,sweep,VT,race,4,0.0,excluded,group B test rows 8 < 300,,,,,,sweep_VT_race_s4.pkl
+2026-12-02T15:51:22+00:00,sweep,VT,sex,3,0.0,ok,,580,552,0.8284,5,10.4,sweep_VT_sex_s3.pkl
+2026-12-02T15:51:32+00:00,sweep,VT,sex,4,0.0,ok,,580,552,0.814,5,9.4,sweep_VT_sex_s4.pkl
+2026-12-02T15:51:07+00:00,sweep,MD,sex,4,0.0,ok,,4985,4928,0.8882,5,76.6,sweep_MD_sex_s4.pkl
+2026-12-02T15:52:23+00:00,sweep,ME,race,3,0.0,excluded,group B test rows 22 < 300,,,,,,sweep_ME_race_s3.pkl
+2026-12-02T15:52:23+00:00,sweep,ME,race,4,0.0,excluded,group B test rows 22 < 300,,,,,,sweep_ME_race_s4.pkl
+2026-12-02T15:52:23+00:00,sweep,ME,sex,3,0.0,ok,,1073,1029,0.8505,5,16.3,sweep_ME_sex_s3.pkl
+2026-12-02T15:51:41+00:00,sweep,WA,race,3,0.0,ok,,9402,350,0.87,5,64.8,sweep_WA_race_s3.pkl
+2026-12-02T15:52:40+00:00,sweep,ME,sex,4,0.0,ok,,1073,1029,0.8432,5,14.7,sweep_ME_sex_s4.pkl
+2026-12-02T15:52:46+00:00,sweep,WA,race,4,0.0,ok,,9402,350,0.8702,5,85.3,sweep_WA_race_s4.pkl
+2026-12-02T15:52:54+00:00,sweep,MI,race,3,0.0,ok,,12984,1100,0.8803,5,103.6,sweep_MI_race_s3.pkl
+2026-12-02T15:54:12+00:00,sweep,WA,sex,3,0.0,ok,,6365,5620,0.8684,5,42.5,sweep_WA_sex_s3.pkl
+2026-12-02T15:54:54+00:00,sweep,WA,sex,4,0.0,ok,,6365,5620,0.8714,5,37.3,sweep_WA_sex_s4.pkl
+2026-12-02T15:55:31+00:00,sweep,WI,race,3,0.0,excluded,group B test rows 253 < 300,,,,,,sweep_WI_race_s3.pkl
+2026-12-02T15:55:32+00:00,sweep,WI,race,4,0.0,excluded,group B test rows 253 < 300,,,,,,sweep_WI_race_s4.pkl
+2026-12-02T15:54:38+00:00,sweep,MI,race,4,0.0,ok,,12984,1100,0.8782,5,82.5,sweep_MI_race_s4.pkl
+2026-12-02T15:55:32+00:00,sweep,WI,sex,3,0.0,ok,,5159,4648,0.8482,5,39.6,sweep_WI_sex_s3.pkl
+2026-12-02T15:56:00+00:00,sweep,MI,sex,3,0.0,ok,,7877,7126,0.8707,5,38.1,sweep_MI_sex_s3.pkl
+2026-12-02T15:56:11+00:00,sweep,WI,sex,4,0.0,ok,,5159,4648,0.8562,5,44.4,sweep_WI_sex_s4.pkl
+2026-12-02T15:56:56+00:00,sweep,WV,race,3,0.0,excluded,group B test rows 77 < 300,,,,,,sweep_WV_race_s3.pkl
+2026-12-02T15:56:56+00:00,sweep,WV,race,4,0.0,excluded,group B test rows 77 < 300,,,,,,sweep_WV_race_s4.pkl
+2026-12-02T15:56:56+00:00,sweep,WV,sex,3,0.0,ok,,1285,1145,0.8478,5,19.2,sweep_WV_sex_s3.pkl
+2026-12-02T15:56:39+00:00,sweep,MI,sex,4,0.0,ok,,7877,7126,0.8751,5,42.4,sweep_MI_sex_s4.pkl
+2026-12-02T15:57:21+00:00,sweep,MN,race,3,0.0,excluded,group B test rows 263 < 300,,,,,,sweep_MN_race_s3.pkl
+2026-12-02T15:57:21+00:00,sweep,MN,race,4,0.0,excluded,group B test rows 263 < 300,,,,,,sweep_MN_race_s4.pkl
+2026-12-02T15:57:15+00:00,sweep,WV,sex,4,0.0,ok,,1285,1145,0.8314,5,17.2,sweep_WV_sex_s4.pkl
+2026-12-02T15:57:32+00:00,sweep,WY,race,3,0.0,excluded,group B test rows 5 < 300,,,,,,sweep_WY_race_s3.pkl
+2026-12-02T15:57:32+00:00,sweep,WY,race,4,0.0,excluded,group B test rows 5 < 300,,,,,,sweep_WY_race_s4.pkl
+2026-12-02T15:57:32+00:00,sweep,WY,sex,3,0.0,ok,,488,431,0.8153,5,11.6,sweep_WY_sex_s3.pkl
+2026-12-02T15:57:44+00:00,sweep,WY,sex,4,0.0,ok,"unmatched: rf,mlp",488,431,0.7964,3,12.2,sweep_WY_sex_s4.pkl
+2026-12-02T15:57:21+00:00,sweep,MN,sex,3,0.0,ok,,4923,4383,0.842,5,35.1,sweep_MN_sex_s3.pkl
+2026-12-02T15:57:56+00:00,sweep,MN,sex,4,0.0,ok,,4923,4383,0.8444,5,34.6,sweep_MN_sex_s4.pkl
+2026-12-02T15:58:31+00:00,sweep,MO,race,3,0.0,ok,,8419,658,0.8617,5,94.0,sweep_MO_race_s3.pkl
+2026-12-02T16:00:05+00:00,sweep,MO,race,4,0.0,ok,,8419,658,0.8669,5,93.2,sweep_MO_race_s4.pkl
+2026-12-02T16:01:38+00:00,sweep,MO,sex,3,0.0,ok,,4917,4583,0.8541,5,31.7,sweep_MO_sex_s3.pkl
+2026-12-02T16:02:10+00:00,sweep,MO,sex,4,0.0,ok,,4917,4583,0.8634,5,34.1,sweep_MO_sex_s4.pkl
+2026-12-02T16:02:44+00:00,sweep,MS,race,3,0.0,ok,,2612,1201,0.8479,5,15.9,sweep_MS_race_s3.pkl
+2026-12-02T16:03:00+00:00,sweep,MS,race,4,0.0,ok,,2612,1201,0.8439,5,14.8,sweep_MS_race_s4.pkl
+2026-12-02T16:03:15+00:00,sweep,MS,sex,3,0.0,ok,,1998,1961,0.8511,5,17.0,sweep_MS_sex_s3.pkl
+2026-12-02T16:03:32+00:00,sweep,MS,sex,4,0.0,ok,,1998,1961,0.8401,5,17.7,sweep_MS_sex_s4.pkl

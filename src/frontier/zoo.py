@@ -110,7 +110,11 @@ def fit_expgrad(split, constraint="eo", seed=0, C=1.0):
     cons = EqualizedOdds(difference_bound=0.02) if constraint == "eo" \
         else DemographicParity(difference_bound=0.02)
     est = ExponentiatedGradient(base, cons, max_iter=25, sample_weight_name="clf__sample_weight")
-    est.fit(split.X_tr, split.y_tr, sensitive_features=split.g_tr)
+    n = len(split.y_tr)
+    idx = np.arange(n)
+    if n > config.EXPGRAD_MAX_TRAIN:
+        idx = np.sort(np.random.default_rng(seed).choice(n, config.EXPGRAD_MAX_TRAIN, replace=False))
+    est.fit(split.X_tr.iloc[idx], split.y_tr[idx], sensitive_features=split.g_tr[idx])
     return est
 
 

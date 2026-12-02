@@ -22,6 +22,11 @@ SPLIT = (0.5, 0.2, 0.3)
 MAX_TRAIN = 30_000
 MAX_TEST = 60_000
 
+# In-processing (exponentiated gradient) is ~20x slower than one model fit;
+# it is trained on a random subset of the training split (compute reduction,
+# docs/compute.md). Its base learner keeps the matched capacity.
+EXPGRAD_MAX_TRAIN = 12_000
+
 # AUC matching: every model is tuned on the validation split until its
 # validation AUC is within this band of the common target.
 AUC_TOL = 0.005

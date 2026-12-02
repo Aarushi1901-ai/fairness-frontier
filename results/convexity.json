@@ -17,7 +17,7 @@
     ],
     "frontier_at_midpoint_x": 0.16205298687882375,
     "gap": 0.0007275706300663431,
-    "non_convex": true
+    "non_convex": false
   },
   {
     "p_A": 0.39,
@@ -77,6 +77,6 @@
     ],
     "frontier_at_midpoint_x": 0.04919485593644432,
     "gap": 0.0005939417954732226,
-    "non_convex": true
+    "non_convex": false
   }
 ]

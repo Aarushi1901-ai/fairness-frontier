@@ -1,0 +1,8 @@
+digraph G { rankdir=TB; graph [fontname="Liberation Serif", nodesep=0.35, ranksep=0.4]; node [shape=box, fontname="Liberation Serif", fontsize=11, width=2.2]; edge [arrowsize=0.7];
+ subgraph cluster_lib { label="frontier library (src/frontier)"; fontname="Liberation Serif"; color=black;
+  data [label="data.py\nload ACS / COMPAS, stratified split"]; zoo [label="zoo.py\n5 models, capacity knobs,\nAUC matching"];
+  metrics [label="metrics.py\ngroup AUC, ECE, Brier, rates"]; front [label="frontier.py\nROC hull, rule pairs,\nPareto set, bootstrap"];
+  theory [label="theory.py\nChouldechova, KMR bound,\nbinormal prediction"]; pipe [label="pipeline.py\none (state, group, seed) run"]; }
+ subgraph cluster_sc { label="scripts"; fontname="Liberation Serif"; color=black;
+  run [label="run.py\ndev / sweep / noise"]; an [label="analyze.py\natlas, H1-H4"]; fig [label="figures.py"]; rep [label="reproduce_compas.py\nverify_theory_sympy.py\nconvexity.py"]; }
+ data -> pipe; zoo -> pipe; metrics -> pipe; front -> pipe; theory -> pipe; pipe -> run; run -> an -> fig; theory -> rep; front -> rep; }

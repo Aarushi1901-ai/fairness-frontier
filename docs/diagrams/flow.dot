@@ -1,0 +1,7 @@
+digraph G { rankdir=TB; graph [fontname="Liberation Serif", nodesep=0.3, ranksep=0.28]; node [shape=box, fontname="Liberation Serif", fontsize=10.5, width=3.2]; edge [arrowsize=0.7, fontname="Liberation Serif", fontsize=9];
+ s [shape=ellipse, label="Start", width=1]; a [label="Ethics clearance recorded"]; b [label="Reproduce COMPAS figures"]; g2 [shape=diamond, label="Within ±0.5 pp?", width=2.2, height=0.8];
+ c [label="Derive Chouldechova + KMR; SymPy check"]; d [label="Develop pipeline on CA only"]; e [label="Commit pre-registration (git tag)"];
+ f [label="For each state × group definition × seed"]; h [shape=diamond, label="Group B test ≥ 300?", width=2.4, height=0.8]; x [label="Log as excluded (never deleted)"];
+ i [label="Split 50/20/30, stratified"]; j [label="Fit zoo; bisect capacity until\n|val AUC − target| ≤ 0.005"]; k [label="All rule pairs (deterministic + randomised)\n→ admissible set → Pareto frontier"];
+ l [label="Paired bootstrap: band, d* CI,\nH1 / H3 checks"]; m [label="Binormal prediction from (Δp, AUC)"]; n [label="Atlas, H2 regression, H4 noise study"]; o [shape=ellipse, label="Figures + report", width=1.6];
+ s->a->b->g2; g2->c [label="yes"]; g2->b [label="no: debug"]; c->d->e->f->h; h->x [label="no"]; h->i [label="yes"]; i->j->k->l->m; m->f [label="next"]; x->f; m->n [label="all done"]; n->o; }

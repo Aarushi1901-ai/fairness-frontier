@@ -1,0 +1,11 @@
+digraph G { rankdir=TB; newrank=true; graph [fontname="Liberation Serif", nodesep=0.45, ranksep=0.6]; node [fontname="Liberation Serif", fontsize=12]; edge [fontname="Liberation Serif", fontsize=10];
+ E1 [shape=box, label="U.S. Census\nPUMS"]; E2 [shape=box, label="ProPublica\nCOMPAS files"]; E3 [shape=box, label="Researcher /\npanel"];
+ P1 [shape=circle, fixedsize=true, width=1.2, label="1.0\nFetch &\nfilter"]; P2 [shape=circle, fixedsize=true, width=1.2, label="2.0\nSplit &\nmatch AUC"];
+ P3 [shape=circle, fixedsize=true, width=1.2, label="3.0\nSweep rules\n& frontier"]; P4 [shape=circle, fixedsize=true, width=1.2, label="4.0\nBootstrap\n& tests"];
+ P5 [shape=circle, fixedsize=true, width=1.2, label="5.0\nAnalyse &\nplot"]; P6 [shape=circle, fixedsize=true, width=1.2, label="6.0\nReproduce\nCOMPAS"];
+ D1 [shape=box, style=bold, label="D1  acs_income_2018.parquet"]; D2 [shape=box, style=bold, label="D2  runs/*.pkl"]; D3 [shape=box, style=bold, label="D3  run_registry.csv"]; D4 [shape=box, style=bold, label="D4  atlas.csv, figures"];
+ {rank=same; E1; P1; D1; E2; P6}
+ {rank=same; P2; P3; P4}
+ {rank=same; D2; D3; P5; D4; E3}
+ E1 -> P1 [label="person records"]; P1 -> D1; D1 -> P2 [label="X, y, group"]; P2 -> P3 [label="test scores"]; P3 -> P4 [label="achievable\nregion"];
+ P4 -> D2 [label="results"]; P4 -> D3 [label="status"]; D2 -> P5; P5 -> D4; D4 -> E3 [label="figures,\ntables"]; E2 -> P6; P6 -> D4 [label="reproduction"]; }

@@ -5,3 +5,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 results/runs/
+fairness-frontier/
+fairness-frontier.tar.gz
+Download ACS data.command
+.venv/
+logs/

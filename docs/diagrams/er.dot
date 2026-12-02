@@ -1,0 +1,10 @@
+graph G { rankdir=TB; graph [fontname="Liberation Serif", nodesep=0.4, ranksep=0.7]; node [shape=record, fontname="Liberation Serif", fontsize=11]; edge [fontname="Liberation Serif", fontsize=10];
+ S [label="{STATE|state_code (PK)\l n_rows\l p_A, p_B, Δp\l}"];
+ GD [label="{GROUP DEFINITION|name (PK)\l attribute, value A, value B\l}"];
+ RUN [label="{RUN|run_id (PK)\l state_code (FK), group_def (FK)\l seed, kind, status, reason\l target_auc, seconds\l}"];
+ M [label="{MODEL FIT|run_id (FK), model (PK)\l knob, val_auc, test_auc\l matched, tuning log\l}"];
+ GM [label="{GROUP METRICS|model (FK), group\l n, p, AUC, ECE, Brier\l}"];
+ OP [label="{OPERATING POINT|model or intervention\l \|ΔPPV\|, \|ΔFPR\|+\|ΔFNR\|, accuracy\l inside_frontier\l}"];
+ F [label="{FRONTIER|run_id (FK)\l Pareto points, d*, band\l predicted d*\l}"];
+ S -- RUN [label="1 : N"]; GD -- RUN [label="1 : N"]; RUN -- M [label="1 : N"]; M -- GM [label="1 : 2"];
+ RUN -- OP [label="1 : N"]; RUN -- F [label="1 : 1"]; }

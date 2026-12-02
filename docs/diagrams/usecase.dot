@@ -1,0 +1,12 @@
+digraph G { rankdir=LR; graph [fontname="Liberation Serif", nodesep=0.25, ranksep=0.9]; node [fontname="Liberation Serif", fontsize=12]; edge [arrowhead=none, color=black];
+ R [shape=plaintext, label="Researcher\n(student)", image="", fontsize=13];
+ P [shape=plaintext, label="Supervisor /\nExaminer panel", fontsize=13];
+ C [shape=plaintext, label="U.S. Census\n(ACS PUMS)", fontsize=13];
+ subgraph cluster_s { label="Frontier analysis system"; fontname="Liberation Serif"; style=solid; color=black;
+  u1 [shape=ellipse, label="Download ACSIncome\n(50 states)"]; u2 [shape=ellipse, label="Reproduce COMPAS\nfigures (Gate 2)"];
+  u3 [shape=ellipse, label="Verify theory\n(SymPy)"]; u4 [shape=ellipse, label="Train AUC-matched\nmodel zoo"];
+  u5 [shape=ellipse, label="Trace frontier with\nbootstrap band"]; u6 [shape=ellipse, label="Run 50-state sweep"];
+  u7 [shape=ellipse, label="Compare predicted vs\nmeasured frontier"]; u8 [shape=ellipse, label="Regenerate figures\n(one command)"];
+  u9 [shape=ellipse, label="Inspect run registry\nand model cards"]; }
+ R -> {u1 u2 u3 u4 u5 u6 u7 u8}; C -> u1; P -> {u8 u9 u7};
+}

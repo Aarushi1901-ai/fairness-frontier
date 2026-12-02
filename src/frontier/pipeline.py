@@ -40,6 +40,13 @@ def expgrad_point(split, constraint="eo", seed=0, C=1.0):
     return _point(dec, split, auc=auc)
 
 
+def adversarial_point(split, seed=0):
+    """In-processing: adversarial debiasing, deployed at threshold 0.5."""
+    est, tr = zoo.fit_adversarial(split, seed)
+    s = np.asarray(est._raw_predict(tr(split.X_te))).ravel()  # soft score in [0, 1]
+    return _point((s >= 0.5).astype(float), split, auc=float(roc_auc_score(split.y_te, s)))
+
+
 def threshold_optimizer_point(fitted_lr, split, seed=0):
     """Post-processing (Hardt et al.) on top of the matched logistic regression,
     fitted on the validation split, evaluated on test."""
@@ -56,7 +63,7 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)
 
 def run(X, y, g, categorical, seed=0, n_boot=config.N_BOOT, models=None,
         max_train=config.MAX_TRAIN, max_test=config.MAX_TEST, verbose=False, tag="",
-        interventions=True):
+        interventions=True, adversarial=False):
     t0 = time.time()
     sp = make_split(X, y, g, categorical, seed=seed, max_train=max_train, max_test=max_test)
     fitted, logs, target = zoo.match_zoo(sp, names=models, seed=seed, verbose=verbose)
@@ -94,6 +101,8 @@ def run(X, y, g, categorical, seed=0, n_boot=config.N_BOOT, models=None,
         C = fitted["logreg"].knob if "logreg" in fitted else 1.0
         out["interventions"]["in_expgrad_eo"] = expgrad_point(sp, "eo", seed, C)
         out["interventions"]["in_expgrad_dp"] = expgrad_point(sp, "dp", seed, C)
+        if adversarial:
+            out["interventions"]["in_adversarial"] = adversarial_point(sp, seed)
 
     matched = [n for n in scores if out["models"][n]["matched"]]
     out["matched"] = matched

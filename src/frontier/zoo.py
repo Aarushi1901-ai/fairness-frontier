@@ -235,3 +235,24 @@ def match_zoo(split, names=None, seed=0, tol=config.AUC_TOL, max_iter=9, verbose
             print(f"  {n:11s} matched={log.matched} knob={f_best.knob:.4g} val AUC {a_best:.4f}"
                   f" (target {target:.4f}, {len(log.tries)} fits)")
     return fitted, logs, target
+
+
+def fit_adversarial(split, seed=0, epochs=15):
+    """In-processing arm: adversarial debiasing (Zhang et al. 2018) via
+    Fairlearn's AdversarialFairnessClassifier with a PyTorch backend. The
+    predictor has the same shape as the zoo's MLP (64-32); the adversary tries
+    to recover the group from the prediction and the label (equalised odds)."""
+    import torch
+    from fairlearn.adversarial import AdversarialFairnessClassifier
+    torch.manual_seed(seed)
+    cat = list(split.categorical)
+    num = [c for c in split.X_tr.columns if c not in cat]
+    pre = _pre(cat, num).fit(split.X_tr)
+    tr = lambda X: np.asarray(pre.transform(X).todense(), dtype=np.float32)
+    est = AdversarialFairnessClassifier(
+        backend="torch", predictor_model=[64, "leaky_relu", 32, "leaky_relu"],
+        adversary_model=[8, "leaky_relu"], constraints="equalized_odds",
+        batch_size=512, epochs=epochs, learning_rate=1e-3, alpha=1.0,
+        random_state=seed, shuffle=True, progress_updates=None)
+    est.fit(tr(split.X_tr), split.y_tr, sensitive_features=split.g_tr.astype(int))
+    return est, tr

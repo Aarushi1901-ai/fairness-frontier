@@ -87,6 +87,19 @@ def main():
                             raw=d)
 
     hyp = json.loads((R / "hypotheses.json").read_text())
+    for k in ("h3_perm", "h3_cause", "adversarial", "adversarial_runs", "coverage_h2", "coverage_dev"):
+        N[k] = hyp.get(k, {})
+    adv_s = R / "adversarial_sensitivity.json"
+    N["adv_sens"] = json.loads(adv_s.read_text()) if adv_s.exists() else None
+    rel = R / "reliability.json"
+    N["reliability"] = json.loads(rel.read_text()) if rel.exists() else {}
+    if (R / "atlas_coverage.csv").exists():
+        ac = pd.read_csv(R / "atlas_coverage.csv")
+        N["atlas_cov"] = {gd: dict(n=int(len(d)), dp_min=f(d.dp.min()), dp_max=f(d.dp.max()), d_min=f(d.d_star.min()),
+                                   d_max=f(d.d_star.max()), n_pos=int((d.d_lo > 0).sum()), covered=int(d.covered.sum()),
+                                   corr_dp=f(np.corrcoef(d.dp, d.d_star)[0, 1], 2), corr_pred=f(np.corrcoef(d.pred, d.d_star)[0, 1], 2),
+                                   mean_resid=f((d.d_star - d.pred).mean()))
+                          for gd, d in ac.groupby("group_def")}
     N["h2"] = hyp.get("h2", {})
     N["h4"] = hyp.get("h4", {})
     at = pd.read_csv(R / "atlas.csv")
@@ -114,7 +127,16 @@ def main():
     for (k, gd), d in reg.groupby(["kind", "group_def"]):
         rows.append([k, gd, int((d.status == "ok").sum()), int((d.status == "excluded").sum()),
                      int((d.status == "failed").sum()), int(d.reason.fillna("").str.startswith("unmatched").sum())])
-    exc = reg[reg.status == "excluded"].groupby("group_def").state.apply(lambda s: ", ".join(sorted(set(s))))
+    exc = {}
+    for kind, label in (("sweep", "ACSIncome"), ("cov", "ACSPublicCoverage")):
+        e = reg[(reg.status == "excluded") & (reg.kind == kind)]
+        for gd, d in e.groupby("group_def"):
+            exc[f"{gd} ({label})"] = ", ".join(sorted(set(d.state)))
+    um = reg[(reg.kind == "sweep") & reg.reason.fillna("").str.startswith("unmatched")]
+    N["unmatched"] = dict(n=int(len(um)), n_sex=int((um.group_def == "sex").sum()), n_race=int((um.group_def == "race").sum()),
+                          n_sex_runs=int(((reg.kind == "sweep") & (reg.group_def == "sex") & (reg.status == "ok")).sum()),
+                          states=", ".join(sorted(set(um.state))))
+    N["n_excluded_race_income"] = len(set(reg[(reg.kind == "sweep") & (reg.status == "excluded") & (reg.group_def == "race")].state))
     N["reg"] = dict(total=len(reg), summary=rows, excluded=[[k, v] for k, v in exc.items()] or [["—", "none"]],
                     unmatched=Counter(sum((r.replace("unmatched: ", "").split(",") for r in reg.reason.fillna("")
                                            if r.startswith("unmatched")), [])))
@@ -171,7 +193,10 @@ def main():
     N["prereg_commit"] = git("rev-list", "-n", "1", "--abbrev-commit", "gate4-preregistration")
     N["prereg_date"] = git("log", "-1", "--format=%cd", "--date=format:%d %B %Y, %H:%M UTC", "gate4-preregistration")
     N["deviations"] = [["1", "Exponentiated-gradient arm trained on a 12,000-row subset of the training split",
-                        "One reductions fit took 47 s against ~2 s for a zoo model. The base learner keeps matched capacity, and less data can only weaken the method, so 'not inside' should be read with this caveat"]]
+                        "One reductions fit took 47 s against ~2 s for a zoo model. The base learner keeps matched capacity, and less data can only weaken the method, so 'not inside' should be read with this caveat"],
+                       ["2", "Sweep seeds raised from 3 to 5", "Restores the course minimum (spec 6.2) after an audit; pure addition, same pipeline and tests"],
+                       ["3", "Adversarial-debiasing arm added (California, 5 seeds × 2 group definitions)", "Listed in the spec's zoo but missing from the first sweep; evaluated exactly like the other interventions, with Fairlearn's default α = 1"],
+                       ["4", "Second task, ACSPublicCoverage, added (California 3 seeds; other states 1 seed)", "Named as a primary task in spec 6.2; replication with the pre-registered settings unchanged"]]
     # dated project log from git history and the registry (facts only)
     first = reg.utc.min()[:10]; last = reg.utc.max()[:10]
     N["log"] = [
@@ -182,6 +207,8 @@ def main():
         [N["prereg_date"].split(",")[0], f"Analysis plan pre-registered (git tag gate4-preregistration, commit {N['prereg_commit']})"],
         ["2 Dec 2026", "ACS 2018 downloaded for 50 states (1,655,429 records) on the student's laptop"],
         ["2 Dec 2026", "Deviation 1 logged (exponentiated-gradient training subset)"],
+        ["2 Dec 2026", "Audit against the specification; deviations 2–4 logged (5 sweep seeds, adversarial-debiasing arm, ACSPublicCoverage replication)"],
+        ["2 Dec 2026", "ACSPublicCoverage 2018 downloaded for 50 states (1,123,374 records); reliability diagrams, permutation test and H3 cause analysis added"],
         [(f"{int(first[8:10])} Dec 2026" if first == last else f"{int(first[8:10])}–{int(last[8:10])} Dec 2026"), f"Development, sweep and label-noise runs ({len(reg)} registry entries)"],
         ["2 Dec 2026", "Analysis, figures, report and presentation generated from result files"],
     ]
@@ -192,7 +219,17 @@ def main():
                      ["folktables [@ding2021]", "0.0.12", "ACS download and task definition"],
                      ["SymPy [@sympy]", sympy.__version__, "Symbolic verification"], ["SciPy / statsmodels", f"{scipy.__version__} / {statsmodels.__version__}", "Binormal model, WLS regression"],
                      ["Matplotlib / Graphviz", matplotlib.__version__ + " / 2.42", "Figures and diagrams"], ["Git", "2.x", "Version control, tagged gates"]]
-    (R / "numbers.json").write_text(json.dumps(N, indent=1, default=lambda o: o if not isinstance(o, (np.integer, np.floating)) else o.item()))
+    def clean(o):
+        if isinstance(o, dict):
+            return {k: clean(v) for k, v in o.items()}
+        if isinstance(o, (list, tuple)):
+            return [clean(v) for v in o]
+        if isinstance(o, (np.integer, np.floating)):
+            o = o.item()
+        if isinstance(o, float) and not np.isfinite(o):
+            return None
+        return o
+    (R / "numbers.json").write_text(json.dumps(clean(N), indent=1))
     print(json.dumps({k: v for k, v in N.items() if k in ("atlas", "h2", "h4", "core_hours", "reg")}, indent=1, default=str)[:5000])
 
 

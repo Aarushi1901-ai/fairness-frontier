@@ -192,6 +192,76 @@ def h2_tests(df):
     return out
 
 
+def h3_permutation(runs, n_perm=5000, seed=0):
+    """Permutation test on model-class labels (spec 9.2), per group definition.
+
+    Unit: one run (state x seed). Within each run, d* of each matched model is
+    centred on the run mean, which removes state and seed effects. Statistic:
+    variance of the class means of the centred d*. Null: class labels are
+    exchangeable within a run. Effect size: mean paired difference to
+    logistic regression, and that difference divided by its SD (Cohen's d_z).
+    """
+    rng = np.random.default_rng(seed)
+    out = {}
+    for gd in config.GROUP_DEFS:
+        rows = []
+        for r in runs:
+            if r["group_def"] != gd or len(r["matched"]) < 5:
+                continue
+            ds = np.array([r["models"][n]["d_star"] for n in sorted(r["matched"])])
+            rows.append(ds - ds.mean())
+        if not rows:
+            continue
+        M = np.vstack(rows)                      # runs x models (sorted names)
+        names = sorted(runs[0]["models"])
+        stat = lambda A: A.mean(0).var()
+        obs = stat(M)
+        perm = np.empty(n_perm)
+        for i in range(n_perm):
+            P = np.take_along_axis(M, rng.permuted(np.tile(np.arange(M.shape[1]), (M.shape[0], 1)), axis=1), axis=1)
+            perm[i] = stat(P)
+        lr = names.index("logreg")
+        eff = {}
+        for j, n in enumerate(names):
+            if n == "logreg":
+                continue
+            d = M[:, j] - M[:, lr]
+            eff[n] = dict(mean_diff=float(d.mean()), d_z=float(d.mean() / d.std(ddof=1)) if d.std() > 0 else 0.0,
+                          ci=[float(np.percentile(d, 2.5)), float(np.percentile(d, 97.5))])
+        out[gd] = dict(n_runs=int(M.shape[0]), stat=float(obs), p=float((perm >= obs).mean()),
+                       class_means={n: float(v) for n, v in zip(names, M.mean(0))}, effects=eff)
+    return out
+
+
+def h3_cause(runs):
+    """Why do model classes differ? Within-run regression of centred d* on the
+    model's residual test AUC and its between-group AUC gap, with and without
+    class dummies (spec 5: chase the cause of any surviving H3 null)."""
+    import statsmodels.formula.api as smf
+    rows = []
+    for k, r in enumerate(runs):
+        if len(r["matched"]) < 5:
+            continue
+        for n in r["matched"]:
+            m = r["models"][n]; G = m["groups"]
+            rows.append(dict(run=k, gd=r["group_def"], model=n, d=m["d_star"], auc=m["test_auc"],
+                             gap=G["A"]["auc"] - G["B"]["auc"]))
+    d = pd.DataFrame(rows)
+    for c in ("d", "auc", "gap"):
+        d[c + "_c"] = d[c] - d.groupby("run")[c].transform("mean")
+    out = {}
+    for gd, x in d.groupby("gd"):
+        base = smf.ols("d_c ~ auc_c + gap_c", data=x).fit()
+        full = smf.ols('d_c ~ C(model, Treatment("logreg")) + auc_c + gap_c', data=x).fit()
+        cls = smf.ols('d_c ~ C(model, Treatment("logreg"))', data=x).fit()
+        out[gd] = dict(r2_class_only=float(cls.rsquared), r2_auc_gap=float(base.rsquared), r2_full=float(full.rsquared),
+                       p_class_given_gap=float(full.compare_f_test(base)[1]),
+                       gap_coef=float(full.params["gap_c"]), auc_coef=float(full.params["auc_c"]),
+                       class_coefs={k.split("[T.")[1].rstrip("]"): float(v) for k, v in full.params.items() if "[T." in k},
+                       class_coefs_raw={k.split("[T.")[1].rstrip("]"): float(v) for k, v in cls.params.items() if "[T." in k})
+    return out
+
+
 def noise(runs):
     rows = []
     for r in runs:
@@ -233,6 +303,55 @@ def main():
         df = atlas(sweep + dev_for_atlas)
         df.to_csv(RESULTS / "atlas.csv", index=False)
         out["h2"] = h2_tests(df)
+        out["h3_perm"] = h3_permutation(sweep + dev_for_atlas)
+        out["h3_cause"] = h3_cause(sweep + dev_for_atlas)
+    # adversarial arm (deviation 3)
+    adv = load("adv")
+    if adv:
+        out["adversarial"] = {}
+        for gd in config.GROUP_DEFS:
+            rs = [r for r in adv if r["group_def"] == gd and "in_adversarial" in r.get("interventions", {})]
+            if not rs:
+                continue
+            v = [r["interventions"]["in_adversarial"] for r in rs]
+            collapsed = [a for a in v if a["rates"]["A"]["sel"] in (0.0, 1.0) and a["rates"]["B"]["sel"] in (0.0, 1.0)]
+            working = [a for a in v if a not in collapsed]
+            comparable = [a for a in working if np.isfinite(a.get("front_median", np.nan))]
+            out.setdefault("adversarial_runs", {})[gd] = [dict(seed=r["seed"], x=a["x"] if np.isfinite(a["x"]) else None, y=a["y"],
+                acc=a["acc"], auc=a["auc"], sel_A=a["rates"]["A"]["sel"], sel_B=a["rates"]["B"]["sel"],
+                status="collapsed" if a in collapsed else ("comparable" if a in comparable else "not comparable"),
+                front=a.get("front_median") if np.isfinite(a.get("front_median", np.nan)) else None,
+                inside=bool(a.get("inside")) if a in comparable else None) for r, a in zip(rs, v)]
+            out["adversarial"][gd] = dict(
+                n_collapsed=len(collapsed), n_working=len(working), n_comparable=len(comparable),
+                n_inside=int(sum(bool(a.get("inside")) for a in comparable)),
+                auc_working=[float(min(a["auc"] for a in working)), float(max(a["auc"] for a in working))] if working else None,
+                n=len(v), x=float(np.nanmean([a["x"] for a in v])), y=float(np.nanmean([a["y"] for a in v])),
+                acc=float(np.mean([a["acc"] for a in v])), auc=float(np.mean([a["auc"] for a in v])),
+                inside=int(sum(bool(a.get("inside")) for a in v)),
+                front_median=float(np.mean([a.get("front_median", np.nan) for a in v])),
+                sel_A=float(np.mean([a["rates"]["A"]["sel"] for a in v])), sel_B=float(np.mean([a["rates"]["B"]["sel"] for a in v])),
+                target_auc=float(np.mean([r["target_auc"] for r in rs])))
+    # second task (deviation 4)
+    cov = load("cov") + load("covdev")
+    if cov:
+        dfc = atlas(cov)
+        dfc.to_csv(RESULTS / "atlas_coverage.csv", index=False)
+        out["coverage_h2"] = h2_tests(dfc)
+        covdev = [r for r in cov if r["kind"] == "covdev"]
+        out["coverage_dev"] = {}
+        for gd in config.GROUP_DEFS:
+            rs = [r for r in covdev if r["group_def"] == gd]
+            if rs:
+                ints = [v for r in rs for v in r.get("interventions", {}).values()]
+                out["coverage_dev"][gd] = dict(
+                    seeds=len(rs), dp=float(np.mean([r["dp"] for r in rs])), target_auc=float(np.mean([r["target_auc"] for r in rs])),
+                    d_star=float(np.mean([r["pooled"]["d_star"] for r in rs])),
+                    d_ci=ci(np.concatenate([r["pooled"]["d_star_boot"] for r in rs])),
+                    pred=float(np.mean([r["predicted"]["d_star"] for r in rs])),
+                    h1=int(sum(bool(m.get("h1_inside")) for r in rs for n, m in r["models"].items() if n in r["matched"])),
+                    h1_n=int(sum(1 for r in rs for n in r["matched"])),
+                    int_inside=int(sum(bool(v.get("inside")) for v in ints)), int_n=len(ints))
     agg, res = noise(load("noise"))
     if agg is not None:
         agg.to_csv(RESULTS / "noise.csv", index=False)

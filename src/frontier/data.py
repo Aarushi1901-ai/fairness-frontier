@@ -16,6 +16,11 @@ DATA = ROOT / "data"
 
 ACS_FEATURES = ["AGEP", "COW", "SCHL", "MAR", "OCCP", "POBP", "RELP", "WKHP", "SEX", "RAC1P"]
 ACS_CATEGORICAL = ["COW", "SCHL", "MAR", "OCCP", "POBP", "RELP", "SEX", "RAC1P"]
+# ACSPublicCoverage (folktables): public health coverage among low-income adults under 65
+PUBCOV_FEATURES = ["AGEP", "SCHL", "MAR", "SEX", "DIS", "ESP", "CIT", "MIG", "MIL", "ANC",
+                   "NATIVITY", "DEAR", "DEYE", "DREM", "PINCP", "ESR", "FER", "RAC1P"]
+PUBCOV_CATEGORICAL = ["SCHL", "MAR", "SEX", "DIS", "ESP", "CIT", "MIG", "MIL", "ANC",
+                      "NATIVITY", "DEAR", "DEYE", "DREM", "ESR", "FER", "RAC1P"]
 
 
 @dataclass
@@ -35,9 +40,12 @@ class Split:
 _ACS_CACHE = {}
 
 
-def load_acs_all(path=None):
+TASK_FILES = {"income": "acs_income_2018.parquet", "coverage": "acs_pubcov_2018.parquet"}
+
+
+def load_acs_all(path=None, task="income"):
     import os
-    path = Path(path or os.environ.get("FRONTIER_ACS") or DATA / "acs_income_2018.parquet")
+    path = Path(path or (os.environ.get("FRONTIER_ACS") if task == "income" else None) or DATA / TASK_FILES[task])
     if path not in _ACS_CACHE:
         if not path.exists():
             raise FileNotFoundError(
@@ -47,20 +55,22 @@ def load_acs_all(path=None):
     return _ACS_CACHE[path]
 
 
-def acs_states(path=None):
-    return sorted(load_acs_all(path)["ST"].unique())
+def acs_states(path=None, task="income"):
+    return sorted(load_acs_all(path, task)["ST"].unique())
 
 
-def load_acs(state, group_def="race", path=None):
+def load_acs(state, group_def="race", path=None, task="income"):
     """Return X, y, g (g = 0 for group A, 1 for group B), rows outside A/B dropped."""
-    df = load_acs_all(path)
+    df = load_acs_all(path, task)
     df = df[df["ST"] == state]
     col, a, b, _, _ = config.GROUP_DEFS[group_def]
     df = df[df[col].isin([a, b])]
     g = (df[col].values == b).astype(np.int8)
-    X = df[ACS_FEATURES].reset_index(drop=True)
+    feats = ACS_FEATURES if task == "income" else PUBCOV_FEATURES
+    cats = ACS_CATEGORICAL if task == "income" else PUBCOV_CATEGORICAL
+    X = df[feats].reset_index(drop=True)
     y = df["label"].values.astype(np.int8)
-    return X, y, g, ACS_CATEGORICAL
+    return X, y, g, cats
 
 
 def load_compas(path=None):

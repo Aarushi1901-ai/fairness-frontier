@@ -82,8 +82,11 @@ def main(n_boot=1000):
         print(f"{row['metric']:10s} published {row['published']:.3f}  reproduced "
               f"{row['reproduced']:.4f}  diff {row['abs_diff']:.4f}  ok={row['within_tol']}")
     print(f"n={out['n']}  PPV black {out['ppv_black']:.3f} white {out['ppv_white']:.3f}")
-    print(f"d* = {out['d_star']:.4f}  CI {out['d_star_ci']}")
-    print("KMR:", {k: round(float(v), 4) for k, v in out["kmr"].items()})
+    lo, hi = out["d_star_ci"]
+    print(f"frontier distance d* = {out['d_star']:.4f}  (95% CI {lo:.4f} to {hi:.4f})")
+    k = out["kmr"]
+    print(f"KMR bound: eps={k['eps']:.4f} eta={k['eta']:.4f} -> |dp| <= {k['bound']:.3f}; actual dp = {k['dp']:.3f} (holds={k['holds']})")
+    print("All four published rates reproduced within 0.5 pp:", out["all_within_tol"])
     return out
 
 

@@ -209,6 +209,27 @@ def fig_convexity(name):
     fig.savefig(FIG / name); plt.close(fig)
 
 
+def fig_atlas_coverage(name):
+    p = RESULTS / "atlas_coverage.csv"
+    if not p.exists():
+        return
+    df = pd.read_csv(p)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1), sharey=True)
+    for ax, gd in zip(axes, ["race", "sex"]):
+        d = df[df.group_def == gd]
+        if d.empty:
+            continue
+        ax.errorbar(d.dp, d.d_star, yerr=[d.d_star - d.d_lo, d.d_hi - d.d_star], fmt="o", ms=3.5, mfc="white",
+                    mec="black", ecolor="0.5", elinewidth=0.6, label="Measured d* (95% CI)")
+        ax.scatter(d.dp, d.pred, marker="x", s=14, color="black", lw=0.8, label="Predicted from (Δp, AUC)")
+        ax.set_title(f"ACSPublicCoverage, {gd} ({len(d)} states)", fontsize=9)
+        ax.set_xlabel(r"Base-rate gap $\Delta p$")
+        ax.set_xlim(0, None)
+    axes[0].set_ylabel(r"$d^*$"); axes[0].set_ylim(0, None)
+    axes[0].legend(fontsize=7, loc="upper left")
+    fig.tight_layout(); fig.savefig(FIG / name); plt.close(fig)
+
+
 def main():
     r = dev_run("race", 0)
     if r:
@@ -226,6 +247,7 @@ def main():
     fig_noise("fig_label_noise.png")
     fig_compas("fig_compas_reproduction.png")
     fig_convexity("fig_convexity.png")
+    fig_atlas_coverage("fig_atlas_coverage.png")
     print("figures:", sorted(p.name for p in FIG.glob("*.png")))
 
 

@@ -44,7 +44,7 @@ X_TOL = 0.02            # "predictive parity holds" tolerance for y_at_parity
 N_BOOT = 1000           # dev state; reduced in sweep (see docs/compute.md)
 N_BOOT_SWEEP = 200
 SEEDS = [0, 1, 2, 3, 4]
-SEEDS_SWEEP = [0, 1, 2]
+SEEDS_SWEEP = [0, 1, 2, 3, 4]   # was [0, 1, 2] at pre-registration; deviation 2
 
 # Minimum test rows per group; smaller states are reported but flagged.
 MIN_GROUP_TEST = 300

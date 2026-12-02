@@ -40,7 +40,8 @@ def log(row):
         w.writerow({k: row.get(k, "") for k in FIELDS})
 
 
-def one(kind, state, group_def, seed, n_boot, noise=0.0, interventions=True, max_train=config.MAX_TRAIN):
+def one(kind, state, group_def, seed, n_boot, noise=0.0, interventions=True, max_train=config.MAX_TRAIN,
+        adversarial=False, task="income"):
     name = f"{kind}_{state}_{group_def}_s{seed}" + (f"_r{int(noise*100):02d}" if kind == "noise" else "")
     path = RUNS / f"{name}.pkl"
     if path.exists():
@@ -48,7 +49,7 @@ def one(kind, state, group_def, seed, n_boot, noise=0.0, interventions=True, max
     base = dict(utc=datetime.now(timezone.utc).isoformat(timespec="seconds"), kind=kind,
                 state=state, group_def=group_def, seed=seed, noise=noise, file=path.name)
     try:
-        X, y, g, cat = data.load_acs(state, group_def)
+        X, y, g, cat = data.load_acs(state, group_def, task=task)
         y_clean = y.copy()
         if noise > 0:
             # group-asymmetric under-recording: a fraction of group-B positives recorded as 0
@@ -60,8 +61,8 @@ def one(kind, state, group_def, seed, n_boot, noise=0.0, interventions=True, max
             log({**base, "status": "excluded", "reason": f"group B test rows {nB_test} < {config.MIN_GROUP_TEST}"})
             return None
         out = pipeline.run(X, y, g, cat, seed=seed, n_boot=n_boot, tag=name,
-                           interventions=interventions, max_train=max_train)
-        out.update(state=state, group_def=group_def, kind=kind, noise=noise)
+                           interventions=interventions, max_train=max_train, adversarial=adversarial)
+        out.update(state=state, group_def=group_def, kind=kind, noise=noise, task=task)
         if noise > 0:
             out["noise_flipped"] = int(((y_clean == 1) & (y == 0)).sum())
         RUNS.mkdir(parents=True, exist_ok=True)
@@ -83,7 +84,7 @@ def one(kind, state, group_def, seed, n_boot, noise=0.0, interventions=True, max
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["dev", "sweep", "noise", "profile"])
+    ap.add_argument("cmd", choices=["dev", "sweep", "noise", "profile", "adv", "cov"])
     ap.add_argument("--states", nargs="*")
     ap.add_argument("--groups", nargs="*", default=list(config.GROUP_DEFS))
     ap.add_argument("--seeds", nargs="*", type=int)
@@ -103,6 +104,25 @@ def main():
         for gd in a.groups:
             for s in a.seeds or config.SEEDS:
                 one("dev", config.DEV_STATE, gd, s, a.boot or config.N_BOOT)
+        return
+
+    if a.cmd == "adv":
+        # added after the main sweep (deviation 3): adversarial debiasing arm, development state
+        for gd in a.groups:
+            for s in a.seeds or config.SEEDS:
+                one("adv", config.DEV_STATE, gd, s, a.boot or config.N_BOOT_SWEEP, adversarial=True)
+        return
+
+    if a.cmd == "cov":
+        # added after the main sweep (deviation 4): second task, ACSPublicCoverage.
+        # Development state with 3 seeds and all interventions; every other state with 1 seed.
+        for gd in a.groups:
+            for s in (0, 1, 2):
+                one("covdev", config.DEV_STATE, gd, s, a.boot or config.N_BOOT_SWEEP, task="coverage")
+        states = a.states or [st for st in data.acs_states(task="coverage") if st != config.DEV_STATE]
+        for st in states:
+            for gd in a.groups:
+                one("cov", st, gd, 0, a.boot or config.N_BOOT_SWEEP, interventions=False, task="coverage")
         return
 
     if a.cmd == "noise":

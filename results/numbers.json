@@ -1482,7 +1482,7 @@
  },
  "boot_dev": 1000,
  "boot_sweep": 200,
- "prereg_commit": "89cd5d4",
+ "prereg_commit": "3b29bf1",
  "prereg_date": "30 November 2026, 14:53 UTC",
  "deviations": [
   [
@@ -1510,7 +1510,7 @@
   ],
   [
    "30 November 2026",
-   "Analysis plan pre-registered (git tag gate4-preregistration, commit 89cd5d4)"
+   "Analysis plan pre-registered (git tag gate4-preregistration, commit 3b29bf1)"
   ],
   [
    "2 Dec 2026",

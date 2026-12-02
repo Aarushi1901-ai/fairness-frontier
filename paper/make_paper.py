@@ -1,6 +1,6 @@
 """Generate the six-page IEEE manuscript (spec 15.1) from the result files.
 
-    python paper/make_paper.py      -> paper/paper.tex (compile with IEEEtran, e.g. on Overleaf)
+    python paper/make_paper.py      -> paper/paper.tex (compile: cd paper && pdflatex paper.tex, twice; needs IEEEtran, e.g. texlive-publishers)
 
 Every number in the text is read from results/*.json; nothing is typed by hand.
 """

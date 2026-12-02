@@ -144,7 +144,7 @@ function apH(N) {
 function apI(N) {
   return [
     H1("Appendix I: Research Diary", false, true, "I"),
-    P("This is a solo project. The dated project log below is reconstructed from the repository history and the run registry. The personal research diary, kept by the student throughout the semester, is attached separately."),
+    P("This is a solo project. The research diary is kept as a dated project log, reconstructed from the repository history (every commit is time-stamped on GitHub) and from the run registry, so each entry can be checked against the public record."),
     ...TABLE("Project log", ["Date", "Milestone"], N.log, [2200, 6826], { size: 20 }),
   ];
 }

@@ -196,7 +196,8 @@ def main():
                         "One reductions fit took 47 s against ~2 s for a zoo model. The base learner keeps matched capacity, and less data can only weaken the method, so 'not inside' should be read with this caveat"],
                        ["2", "Sweep seeds raised from 3 to 5", "Restores the course minimum (spec 6.2) after an audit; pure addition, same pipeline and tests"],
                        ["3", "Adversarial-debiasing arm added (California, 5 seeds × 2 group definitions)", "Listed in the spec's zoo but missing from the first sweep; evaluated exactly like the other interventions, with Fairlearn's default α = 1"],
-                       ["4", "Second task, ACSPublicCoverage, added (California 3 seeds; other states 1 seed)", "Named as a primary task in spec 6.2; replication with the pre-registered settings unchanged"]]
+                       ["4", "Second task, ACSPublicCoverage, added (California 3 seeds; other states 1 seed)", "Named as a primary task in spec 6.2; replication with the pre-registered settings unchanged"],
+                       ["5", "HMDA mortgage data (spec 6.1, large-N confirmation) not used", "Large-N confirmation comes from the two fifty-state ACS tasks instead (ACSIncome 1,655,429 and ACSPublicCoverage 1,123,374 records); no HMDA result is claimed anywhere"]]
     # dated project log from git history and the registry (facts only)
     first = reg.utc.min()[:10]; last = reg.utc.max()[:10]
     N["log"] = [
@@ -208,6 +209,7 @@ def main():
         ["2 Dec 2026", "ACS 2018 downloaded for 50 states (1,655,429 records) on the student's laptop"],
         ["2 Dec 2026", "Deviation 1 logged (exponentiated-gradient training subset)"],
         ["2 Dec 2026", "Audit against the specification; deviations 2–4 logged (5 sweep seeds, adversarial-debiasing arm, ACSPublicCoverage replication)"],
+        ["4 Dec 2026", "Second audit against the specification and rubric: deviation 5 (HMDA not used) logged; proofs completed with named assumptions and both degenerate cases; specification-to-record crosswalk added"],
         ["2 Dec 2026", "ACSPublicCoverage 2018 downloaded for 50 states (1,123,374 records); reliability diagrams, permutation test and H3 cause analysis added"],
         [(f"{int(first[8:10])} Dec 2026" if first == last else f"{int(first[8:10])}–{int(last[8:10])} Dec 2026"), f"Development, sweep and label-noise runs ({len(reg)} registry entries)"],
         ["2 Dec 2026", "Analysis, figures, report and presentation generated from result files"],

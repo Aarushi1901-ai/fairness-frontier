@@ -78,7 +78,7 @@ function table(s, header, rows, opts) {
   s.addText([
     { text: "Aarushi Bhargava", options: { bold: true, breakLine: true } },
     { text: "App ID 2309593  ·  B.Tech (AI & ML), Final Year, Semester VII", options: { breakLine: true } },
-    { text: "Supervisor: Prof. Dr. Rabinder Henry", options: { breakLine: true } },
+    { text: "Solo project  ·  Supervisor: Prof. Dr. Rabinder Henry", options: { breakLine: true } },
     { text: "Design Project Minor (CPT 401)  ·  End-term demonstration  ·  December 2026" },
   ], { x: 0.5, y: 3.4, w: 9, h: 1.4, fontSize: 14, color: C.text1, isTextBox: true, margin: 0, valign: "top", objectName: "byline" });
   s.addNotes("Introduce yourself and the title. One line: the impossibility theorems are usually cited as a premise; this project measures the trade-off they describe, with uncertainty, in fifty states.");
@@ -117,7 +117,7 @@ function table(s, header, rows, opts) {
     ["H3", "Fairness methods move systems along the frontier, not the frontier", "Paired bootstrap Δd* vs logistic regression"],
     ["H4", "Label bias moves the frontier more than modelling does", "Inject under-recording; compare with model spread"],
   ], { x: 0.5, y: 1.1, w: 9, colW: [0.6, 4.2, 4.2], fontSize: 13 });
-  s.addText("Committed to git and tagged gate4-preregistration before the ACS data was downloaded.", { x: 0.5, y: 4.35, w: 9, h: 0.4, fontSize: 13, italic: true, color: C.text1, isTextBox: true, margin: 0 });
+  s.addText("Committed to git (commit 3b29bf1, tag gate4-preregistration) before the ACS data was downloaded.", { x: 0.5, y: 4.35, w: 9, h: 0.4, fontSize: 13, italic: true, color: C.text1, isTextBox: true, margin: 0 });
 })();
 
 (function () {
@@ -137,11 +137,12 @@ function table(s, header, rows, opts) {
     "x_g, y_g = mean score among negatives, positives of group g",
     "Calibration in the large: (1 − p)·x + p·y = p   (one line per group, all through (0, 1))",
     "Balance: same x, y for both groups ⇒ (pA − pB)(y − x − 1) = 0 ⇒ equal base rates or perfect prediction",
+    { t: "both degenerate cases attainable: s = p if base rates are equal; s = Y if prediction is perfect", sub: true },
     { t: "only calibration-in-the-large is needed, weaker than KMR's assumption", sub: true },
     "Approximate version derived here, for ε-calibrated, η-balanced scores with separation s = y − x:",
   ], { y: 1.05, h: 2.6 });
   s.addText("|pA − pB|  ≤  (η + 2ε + 2η·pB) / (1 − sA)", { x: 0.5, y: 3.65, w: 9, h: 0.5, fontSize: 22, color: C.text1, align: "center", isTextBox: true, margin: 0, fontFace: "Cambria Math" });
-  s.addText("All five algebraic steps machine-checked with SymPy; bound tested on 100 random score distributions.", { x: 0.5, y: 4.4, w: 9, h: 0.4, fontSize: 13, italic: true, color: C.text1, isTextBox: true, margin: 0 });
+  s.addText("Full proofs in Appendix B, reconstructible at the whiteboard; all five steps machine-checked with SymPy.", { x: 0.5, y: 4.4, w: 9, h: 0.4, fontSize: 13, italic: true, color: C.text1, isTextBox: true, margin: 0 });
 })();
 
 (function () {
@@ -165,7 +166,7 @@ function table(s, header, rows, opts) {
     ["Why", "50 natural base-rate gaps Δp = independent variable", "Published FPR / FNR to match"],
     ["Replication", "ACSPublicCoverage: 1,123,374 persons, 50 states", "—"],
   ], { x: 0.5, y: 1.1, w: 9, colW: [1.1, 4.2, 3.7], fontSize: 12 });
-  s.addText(`States whose Black test group has fewer than 300 people are excluded and logged (${N.n_excluded_race_income} states for race); sex covers all 50.`,
+  s.addText(`States whose Black test group has fewer than 300 people are excluded and logged (${N.n_excluded_race_income} states for race); sex covers all 50. HMDA, listed in the spec, was not used (deviation 5).`,
     { x: 0.5, y: 4.3, w: 9, h: 0.5, fontSize: 13, color: C.text1, isTextBox: true, margin: 0 });
 })();
 

@@ -142,6 +142,9 @@ function results(N) {
 
   // 3.5.8 discussion and limitations
   out.push(H3("3.5.8 Discussion and limitations"));
+  { const V = slideText(N).verdicts;
+    out.push(P("**Verdicts.** {T:Verdicts on the pre-registered hypotheses} collects the four verdicts. The same wording is used in the IEEE paper, the presentation and the Project Record."));
+    out.push(...TABLE("Verdicts on the pre-registered hypotheses", ["", "Hypothesis", "Verdict", "Evidence"], V, [600, 2600, 1800, 4026], { size: 20 })); }
   out.push(P("**What moves the frontier, and what does not.** In this task, three things move the frontier: the base-rate gap, the predictive quality of the score (and, by the evidence of H2, how evenly that quality is shared between groups), and the labels themselves. The choice of model class at fixed AUC moves it only slightly, and only through how evenly the model ranks the two groups. Pre-, in- and post-processing for fairness do not move it at all. Those choices decide *where on the frontier* a system operates. That is a legitimate and important decision, but it is a choice among trade-offs, not an escape from them."));
   out.push(P("**What this result cannot support.** Several limits apply:"));
   out.push(BL("The groups are administrative survey categories. RAC1P \"Black alone\" excludes multiracial respondents, and SEX is a binary field. Conclusions about these categories are not conclusions about the social realities they approximate."));
@@ -197,7 +200,7 @@ function slideText(N) {
     n_rel: "Matching AUC matches ranking, not calibration. This is why models at the same AUC and the same 0.5 threshold land at different points on the frontier.",
     b_cov: (() => { const AC = N.atlas_cov || {}; return [`${AC.race?.n ?? "—"} race and ${AC.sex?.n ?? "—"} sex states`, `Frontier away from the origin in ${(AC.race?.n_pos ?? 0) + (AC.sex?.n_pos ?? 0)} of ${(AC.race?.n ?? 0) + (AC.sex?.n ?? 0)} cases`, `But the closed-form prediction fails here: inside the band in ${AC.race?.covered ?? 0}/${AC.race?.n ?? 0} and ${AC.sex?.covered ?? 0}/${AC.sex?.n ?? 0} states`, "Lower AUC (≈ 0.72–0.74): the binormal model is too pessimistic"]; })(),
     n_cov: "Same pipeline, unchanged settings, on public health coverage. Added after the main sweep and labelled as a deviation. The frontier and H1 replicate; the two-number prediction does not, which tells us its limit: it works for strong predictors, not weak ones.",
-    n_sdg: "Rubric item: SDG alignment. The indicators are numbers we actually measured, not slogans.",
+    n_sdg: "Rubric item: SDG alignment. The indicators are numbers I actually measured, not slogans.",
     b_bound: [`The bound holds in every state and model`, `Actual Δp is ${R.kmr_t_min}–${R.kmr_t_max} of the bound in CA (median ${f2(N.h2.race.kmr_tight_median)}–${f2(N.h2.sex.kmr_tight_median)} across states)`, "Reason: real scores are far from balanced (η ≈ 0.03–0.11)"],
     n_bound: "ε is calibration error, η is balance error, and the bound says how big the base-rate gap can be given those. Real models are nowhere near balanced, so the bound has lots of slack.",
     verdicts: [
@@ -207,7 +210,7 @@ function slideText(N) {
       ["H4", "Labels move it more than models", h4 ? "Supported" : "Not supported", h4 ? `From ${h4} % under-recording` : "Up to 15 % tested"],
     ],
     n_verdict: "Read the verdict column only; the evidence is there if they ask.",
-    b_limits: ["Groups are administrative survey categories (RAC1P, SEX), not social realities", "Income > $50k is a benchmark label, not a real decision", "Binormal prediction is an approximation, and its bias is itself a finding", "Compute reductions: 30k training rows, 200 resamples outside CA; three arms added after pre-registration, and labelled", "23 states had too few Black respondents for the race analysis", "No deployment recommendation, by design"],
+    b_limits: ["Groups are administrative survey categories (RAC1P, SEX), not social realities", "Income > $50k is a benchmark label, not a real decision", "Binormal prediction is an approximation, and its bias is itself a finding", "Compute reductions: 30k training rows, 200 resamples outside CA; three arms added after pre-registration, and labelled", "23 states had too few Black respondents for the race analysis", "HMDA (listed in the spec) not used: two fifty-state ACS tasks give the large-N evidence (deviation 5)", "No deployment recommendation, by design"],
     n_limits: "Say these before the panel does. The group-definition point is the most important one ethically.",
     b_close: [`Measured, not cited: d* = ${R.d_star} in CA; +1 AUC point removes only ${N.exch_ca.replace("-", "")} of it`, "Fairness methods choose a point on the frontier; they do not move it", "Next semester: intersectional groups, drift across years, abstention"],
     n_close: "Close on the measured quantity and the one-line takeaway. Then switch to the demo: run the COMPAS reproduction, then regenerate the headline figure from saved results.",

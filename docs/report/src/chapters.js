@@ -33,6 +33,8 @@ function ch1(N) {
     BL("**Tasks:** ACSIncome (2018, 1-Year person survey), all fifty states, as the primary task. ACSPublicCoverage is a replication task (Section 3.5.7). COMPAS appears only as a reproduction target. It is never used to draw conclusions."),
     BL("**Groups:** two binary group definitions. *Race* compares respondents recorded as White alone (RAC1P = 1) with Black or African American alone (RAC1P = 2). *Sex* compares male and female (SEX = 1, 2). Both are administrative survey categories, and their limitations are discussed in Section 3.5.8."),
     BL("**Models:** five score models matched to a common AUC, plus three fairness interventions (pre-, in- and post-processing)."),
+    BL("**HMDA (scope note):** the specification also lists HMDA mortgage data for large-*N* confirmation. HMDA was not used. Large-*N* confirmation comes instead from two fifty-state ACS tasks: ACSIncome (1,655,429 records) and the full ACSPublicCoverage replication (1,123,374 records), about 2.8 million records together, alongside the COMPAS reproduction. The substitution is logged as deviation 5 in Appendix E."),
+    BL("**Authorship:** this is an approved solo project by Aarushi Bhargava (App ID 2309593). Where the specification speaks of \"both students\" or \"research diaries of both students\", it applies here to the single student: one research diary (Appendix I), one student in the CRediT statement (Appendix K), and individual accountability for every derivation, script and result."),
     BL("**Out of scope:** intersectional or multi-group partitions, distribution shift over time, and any recommendation about deploying a system. The study measures trade-offs. It does not say which point on the frontier anyone should choose."),
     H2("1.4", "Existing System"),
     P("There is no existing system in the product sense. The current practice this project replaces has three typical forms. Most commonly, the impossibility results are cited and the analysis stops there. Second, a single model is trained, a table of group metrics is produced, and the metrics are observed to conflict. This is the failure mode the project specification warns against [@spec]. Third, fairness methods are compared by their metric values without controlling for their predictive power. Because the frontier itself moves with AUC, an un-matched comparison cannot tell whether a method moved the frontier or merely traded accuracy for fairness. Toolkits such as Fairlearn [@fairlearn] and AIF360 implement interventions and metrics but do not construct the achievable region. Recent work has begun to map relaxed versions of the trade-off [@bell2023, @hsu2022]. A fifty-state atlas with bootstrap bands, AUC matching and a test against a closed-form prediction does not yet exist."),
@@ -48,8 +50,7 @@ function ch1(N) {
   ];
 }
 
-function ch2() {
-  const lit = [
+const LIT = [
     ["Chouldechova (2017) [@chouldechova2017]", "Identity linking FPR, FNR, PPV and base rate; with unequal base rates, equal PPV and equal FNR force unequal FPR.", "How large the forced gap is on a realistic task, and how it varies with Δp."],
     ["Kleinberg, Mullainathan, Raghavan (2017) [@kmr2017]", "Calibration within groups plus balance for both classes is possible only with equal base rates or perfect prediction; an approximate version exists.", "How tight the approximate version is on real data."],
     ["Angwin et al.; Larson et al. (2016) [@angwin2016, @larson2016]", "COMPAS: Black defendants had a much higher FPR and lower FNR than White defendants at the ≥ Medium cut-off.", "Whether any threshold policy could have done better at equal accuracy."],
@@ -69,6 +70,9 @@ function ch2() {
     ["Fogliato, Chouldechova, G'Sell (2020) [@fogliato2020]", "Fairness evaluation is sensitive to biased, noisy labels.", "Size of the label-noise effect relative to modelling choices."],
     ["Jiang & Nachum (2020) [@jiang2020]", "Identifying and correcting label bias by re-weighting.", "Same comparison in frontier terms."],
   ];
+
+function ch2() {
+  const lit = LIT;
   return [
     H1("Review of Literature"),
     P("The literature relevant to this project falls into four groups: the impossibility results themselves, the COMPAS debate that motivated them, fairness interventions, and benchmarks or relaxations that touch the frontier question. The review is organised around one question for every paper: *what does it leave unknown that a measured frontier could answer?* {T:Literature triage} summarises eighteen works in that form (Appendix A holds the full triage)."),
@@ -144,6 +148,7 @@ function ch3method(N) {
     P("**Convexity.** For each group, the set of (FPR, TPR) pairs reachable by randomised rules is the region under the ROC convex hull. A mixture of two rules reaches the corresponding mixture of their operating points, so this set is convex. The joint set for two groups is a product of convex sets and hence also convex. The image in disparity space need *not* be convex, however, because PPV = *p*TPR / [*p*TPR + (1 − *p*)FPR] is a linear-fractional rather than a linear function. Section 3.5.2 gives an explicit counterexample, computed from exact population ROC curves so that sampling noise plays no part."),
     H3("3.3.2 Data and splits"),
     P(`The ACSIncome extract contains ${N.acs_rows} person records across the fifty states (Puerto Rico excluded; DC is not offered by folktables). Each state is split 50/20/30 into training, validation and test sets, stratified on group × label so that every split has the same group composition. For compute reasons, training is capped at 30,000 rows and testing at 60,000 rows per state (Appendix H). A (state, group definition) combination is excluded if the smaller group has fewer than 300 test rows. The threshold was fixed in the pre-registration, before any held-out state was seen.`),
+    P("**Datasets and scope.** Two fifty-state ACS tasks give large-*N* evidence: ACSIncome as the primary task and ACSPublicCoverage (1,123,374 records) as the replication. COMPAS is used only as a reproduction target, because its outcome, re-arrest, is a policing-dependent proxy for offending. HMDA mortgage data, which the specification lists for large-*N* confirmation, was not used; the two ACS tasks fill that role, and the substitution is logged as deviation 5."),
     H3("3.3.3 AUC-matched model zoo"),
     P("Five score models are trained: L1-regularised logistic regression; LightGBM gradient boosting [@lightgbm]; a random forest; a two-layer perceptron (64 and 32 units); and the same logistic regression trained with Kamiran–Calders reweighing [@kamiran2012], which is the pre-processing intervention. Each model has a single *capacity knob*:"),
     BL("the inverse L1 penalty *C* for the two linear models;"),
@@ -180,7 +185,7 @@ function ch3hw(N) {
       ["Data access", "folktables + Parquet", "Raw Census CSVs; UCI Adult", "Same task in every state (the independent variable); Adult is a single 1994 snapshot"],
       ["Gradient boosting", "LightGBM", "XGBoost", "Comparable accuracy, faster on categorical codes, and a simple tree-count knob for AUC matching"],
       ["Fairness methods", "Fairlearn", "AIF360", "Maintained reductions, post-processing and adversarial implementations with a scikit-learn API; AIF360 covers the same methods with heavier dependencies"],
-      ["Frontier extraction", "Own NumPy implementation", "paretoset package", "The spec prefers a team implementation with unit tests; needs randomised ROC-hull rules, which off-the-shelf tools lack"],
+      ["Frontier extraction", "Own NumPy implementation", "paretoset package", "The spec prefers an own implementation with unit tests; needs randomised ROC-hull rules, which off-the-shelf tools lack"],
       ["Uncertainty", "Hand-rolled paired bootstrap", "arch; scipy.stats.bootstrap", "Must resample group × label strata and re-evaluate every model on the same rows (pairing)"],
       ["Symbolic check", "SymPy", "Mathematica; hand only", "Open source; machine check alongside the hand derivation (spec §13)"],
       ["Experiment tracking", "Scripted CSV run registry", "MLflow", "316+ runs with one status line each; a CSV is reviewable in the report and in Git"],
@@ -204,4 +209,4 @@ function ch4(N) {
   ];
 }
 
-module.exports = { ch1, ch2, ch3analysis, ch3design, ch3method, ch3hw, ch4 };
+module.exports = { LIT, ch1, ch2, ch3analysis, ch3design, ch3method, ch3hw, ch4 };

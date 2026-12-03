@@ -1,10 +1,24 @@
 // Appendices A-K (project record annexures folded into the report).
 const { P, EQ, BL, NL, H1, H2, H3, TABLE, FIG } = require("./lib");
+const { LIT } = require("./chapters");
 
 function apA() {
   return [
     H1("Appendix A: Literature Triage", false, true, "A"),
-    P("{T:Literature triage} in Chapter 2 is the literature triage table required by the specification. It covers eighteen works, each recorded with its key result and *what it leaves unknown*. Papers were found by following the citation trails of the two impossibility papers [@chouldechova2017, @kmr2017] forward, and by searching for the terms \"impossibility theorem\", \"fairness trade-off\", \"equalized odds post-processing\", \"label bias fairness\" and \"folktables\". A paper was kept if it either (a) states or relaxes an impossibility result, (b) proposes an intervention evaluated here, or (c) bears directly on measurement (data, labels, uncertainty)."),
+    P("**Specification-to-record crosswalk.** Section 15.2 of the specification lists Annexures A–I for the project record. The appendices of this report carry the same letters and the same content, and the separately submitted Project Record reproduces them behind the crosswalk below. Appendices J (AI-use declaration) and K (contribution statement) are additional items required by the course."),
+    ...TABLE("Specification annexures and where they are met", ["Spec annexure", "Required content", "In this report / record"], [
+      ["A", "Literature triage table, 15 papers, with a 'what is unknown' column", "Appendix A (18 works)"],
+      ["B", "Full derivations longhand, plus the SymPy notebook", "Appendix B; docs/annexure_B_sympy_verification.ipynb"],
+      ["C", "Datasheets and label-provenance audits for every dataset", "Appendix C"],
+      ["D", "Ethics clearance and data-handling declaration", "Appendix D"],
+      ["E", "Timestamped Gate 4 pre-registration and AUC-matching tolerance", "Appendix E (commit 3b29bf1)"],
+      ["F", "Model cards with tuning budget per model", "Appendix F"],
+      ["G", "Complete run registry, exclusions listed with reasons", "Appendix G; full 626-run listing in the Project Record"],
+      ["H", "Compute accounting and reduction decisions", "Appendix H"],
+      ["I", "Research diary (solo project: one diary)", "Appendix I"],
+    ], [1300, 4200, 3526], { size: 20 }),
+    P("{T:Literature triage full} is the literature triage table required by the specification (it repeats {T:Literature triage} of Chapter 2, so that this appendix stands alone in the Project Record). It covers eighteen works, each recorded with its key result and *what it leaves unknown*. Papers were found by following the citation trails of the two impossibility papers [@chouldechova2017, @kmr2017] forward, and by searching for the terms \"impossibility theorem\", \"fairness trade-off\", \"equalized odds post-processing\", \"label bias fairness\" and \"folktables\". A paper was kept if it either (a) states or relaxes an impossibility result, (b) proposes an intervention evaluated here, or (c) bears directly on measurement (data, labels, uncertainty)."),
+    ...TABLE("Literature triage full: every work, its key result and what it leaves unknown", ["Work", "Key result", "What is unknown"], LIT, [2300, 3600, 3126], { size: 18 }),
   ];
 }
 
@@ -12,6 +26,7 @@ function apB(N) {
   return [
     H1("Appendix B: Full Derivations", false, true, "B"),
     H3("B.1 Chouldechova identity"),
+    P("**Assumptions, named.** (A1) The decision is binary, so each person falls in exactly one cell of the confusion matrix. (A2) The population is fixed and finite, with *n* people of whom a fraction *p* is positive, 0 < *p* < 1. (A3) At least one person is predicted positive and 0 < PPV < 1, so PPV is defined and the ratio (1 − PPV)/PPV exists. (A4) Nothing is assumed about how the decision is made: it may use group-specific or randomised thresholds, which is why the identity applies to every rule on the frontier."),
     P("Fix one group of size *n* with confusion matrix TP, FP, FN, TN. By definition:"),
     EQ("*p* = (TP + FN)/*n*,   PPV = TP/(TP + FP),   FNR = FN/(TP + FN),   FPR = FP/(FP + TN)."),
     P("Step 1. The number of positives is TP + FN = *np*, so TP = (1 − FNR)·*np*."),
@@ -22,13 +37,14 @@ function apB(N) {
     EQ("FPR_{A} − FPR_{B} = *k* [ *p*_{A}/(1 − *p*_{A}) − *p*_{B}/(1 − *p*_{B}) ] = *k* (*p*_{A} − *p*_{B}) / [(1 − *p*_{A})(1 − *p*_{B})]."),
     P("Since *k* > 0 and the denominator is positive, the difference is zero if and only if *p*_{A} = *p*_{B}. Unequal base rates therefore force unequal FPR when PPV and FNR are equalised. The map *p* ↦ *p*/(1 − *p*) is increasing, so the group with the higher base rate has the higher FPR. This is exactly the COMPAS pattern: Black defendants' re-arrest rate was 0.51, against 0.39 for White defendants."),
     H3("B.2 KMR theorem (exact)"),
-    P("Let *R* ∈ [0, 1] be a score, and for group *g* let *x*_{g} = E[*R* | *Y* = 0, *g*] and *y*_{g} = E[*R* | *Y* = 1, *g*]. By the law of total expectation,"),
+    P("**Setting and assumptions.** Two groups *g* ∈ {A, B} with base rates 0 < *p*_{g} < 1; a score *R* taking values in [0, 1]; outcome *Y* ∈ {0, 1}. **Theorem.** A score that is calibrated within both groups and balanced for both classes exists only if (i) *p*_{A} = *p*_{B} or (ii) prediction is perfect."),
+    P("**Proof.** Let *R* ∈ [0, 1] be a score, and for group *g* let *x*_{g} = E[*R* | *Y* = 0, *g*] and *y*_{g} = E[*R* | *Y* = 1, *g*]. By the law of total expectation,"),
     EQ("E[*R* | *g*] = (1 − *p*_{g}) *x*_{g} + *p*_{g} *y*_{g}."),
     P("Within-group calibration means E[*Y* | *R* = *r*, *g*] = *r* for all *r*. Taking expectations gives E[*R* | *g*] = E[*Y* | *g*] = *p*_{g} (calibration in the large), so"),
     EQ("(1 − *p*_{g}) *x*_{g} + *p*_{g} *y*_{g} = *p*_{g},   equivalently   *x*_{g}(1 − *p*_{g}) = *p*_{g}(1 − *y*_{g}).        (B.1)"),
     P("Balance for the negative class means *x*_{A} = *x*_{B} =: *x*, and for the positive class *y*_{A} = *y*_{B} =: *y*. Writing (B.1) for both groups and subtracting:"),
     EQ("(*p*_{A} − *p*_{B})(*y* − *x*) − (*p*_{A} − *p*_{B}) = 0   ⇒   (*p*_{A} − *p*_{B})(*y* − *x* − 1) = 0."),
-    P("So either *p*_{A} = *p*_{B}, or *y* − *x* = 1. Since *x*, *y* ∈ [0, 1], the latter forces *x* = 0 and *y* = 1. Every negative then has score 0 and every positive score 1, which is perfect prediction. ∎ The proof uses only calibration in the large, which is weaker than within-group calibration, so the theorem holds under the weaker hypothesis."),
+    P("So either *p*_{A} = *p*_{B}, or *y* − *x* = 1. Since *x*, *y* ∈ [0, 1], the latter forces *x* = 0 and *y* = 1. Every negative then has score 0 and every positive score 1, which is perfect prediction. **Both degenerate cases are attainable.** (i) If *p*_{A} = *p*_{B} = *p*, the constant score *R* = *p* is calibrated within each group (E[*Y* | *R* = *p*, *g*] = *p*) and balanced (*x* = *y* = *p* in both groups). (ii) The perfect score *R* = *Y* is calibrated (E[*Y* | *R* = *r*, *g*] = *r* for *r* ∈ {0, 1}) and balanced (*x* = 0, *y* = 1 in both groups). So the theorem is sharp: a calibrated and balanced score exists exactly in these two cases. ∎ The proof uses only calibration in the large, which is weaker than within-group calibration, so the theorem holds under the weaker hypothesis."),
     H3("B.3 Approximate bound"),
     P("Now let |*e*_{g}| ≤ ε where *e*_{g} = E[*R* | *g*] − *p*_{g}, let |*x*_{A} − *x*_{B}| ≤ η and |*y*_{A} − *y*_{B}| ≤ η, and write *s*_{g} = *y*_{g} − *x*_{g} < 1. Rearranging (1 − *p*)*x* + *py* = *p* + *e* gives"),
     EQ("*p*_{g} = (*x*_{g} − *e*_{g}) / (1 − *s*_{g}).        (B.2)"),
@@ -37,6 +53,7 @@ function apB(N) {
     P("The first numerator is at most η + 2ε in absolute value, and |*s*_{A} − *s*_{B}| ≤ |*y*_{A} − *y*_{B}| + |*x*_{A} − *x*_{B}| ≤ 2η. Hence"),
     EQ("|*p*_{A} − *p*_{B}| ≤ (η + 2ε + 2η *p*_{B}) / (1 − *s*_{A}).   ∎"),
     P("Exchanging the roles of A and B gives a second valid bound, and the smaller of the two is reported. When ε = η = 0 the bound gives Δ*p* = 0 unless *s*_{A} = 1, which recovers B.2."),
+    P(`**Tightness on the data.** {T:Approximate KMR bound} reports ε, η, the bound and the actual base-rate gap for every model in California, and Section 3.5.2 gives the fifty-state picture: the bound held in every state and model, and the actual gap is a fraction of the bound (median ${Number(N.h2.race.kmr_tight_median).toFixed(2)} for race and ${Number(N.h2.sex.kmr_tight_median).toFixed(2)} for sex), because real scores are far from balanced.`),
     H3("B.4 Convexity"),
     P("**Proposition.** For a fixed score and group, the set of (FPR, TPR) pairs attainable by randomised threshold rules is convex. *Proof.* A randomised rule applies rule *r*_{1} with probability λ and rule *r*_{2} with probability 1 − λ. Its expected FPR and TPR are the λ-mixtures of the two rules' values, so the set contains every segment between two of its points. The joint set over two groups is the Cartesian product of two convex sets, and is therefore convex. ∎"),
     P(`**Counterexample (image not convex).** The disparity map sends joint operating points to (|ΔPPV|, |ΔFPR| + |ΔFNR|). PPV = *p*TPR/(*p*TPR + (1 − *p*)FPR) is not linear in (FPR, TPR), so the image of a convex set need not be convex. Take exact binormal ROC curves with AUC = ${N.cx.auc} in both groups, *p*_{A} = ${N.cx.pA}, *p*_{B} = ${N.cx.pB}, and the same admissibility rules as Section 3.3.4. The frontier points P_{1} = (${N.cx.p1}) and P_{2} = (${N.cx.p2}) are both attainable. Their midpoint (${N.cx.m}) lies ${N.cx.gap} *below* the frontier at that |ΔPPV|. No admissible rule reaches or dominates it, so neither the region nor its frontier is convex. The gap was confirmed on a grid four times denser. {F:Non-convexity} shows the chord.`),

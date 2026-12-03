@@ -44,6 +44,7 @@ def grid(data, widths, small=False, repeat=1):
 
 story = [
     Paragraph("Project Record", H),
+    Paragraph("Specification-to-record annexure crosswalk on this page", ParagraphStyle("st", parent=B, alignment=1, fontSize=10)),
     Paragraph("Fairness Impossibility, Demonstrated: An Empirical Pareto Frontier of the "
               "Calibration&ndash;Error-Rate Trade-off across Fifty U.S. States", ParagraphStyle("T", parent=B, alignment=1, fontSize=12, leading=15)),
     Spacer(1, 10),
@@ -56,6 +57,14 @@ story = [
               "of the project specification. It holds what a reviewer needs but the paper cannot carry. "
               "Annexures A&ndash;I below are the corresponding appendices of the project report, reproduced "
               "unchanged; the complete run registry for Annexure G follows at the end.", B),
+    Spacer(1, 6),
+    Paragraph("<b>Solo authorship.</b> This is an approved solo project. Where the specification refers to \"both students\" "
+              "or \"research diaries of both students\", it applies to the single student: one research diary (Annexure I), "
+              "one student in the CRediT statement (K), and individual accountability for every derivation, script and result.", B),
+    Spacer(1, 6),
+    Paragraph("<b>HMDA scope note.</b> The specification lists HMDA mortgage data for large-N confirmation. HMDA was not used. "
+              "Large-N confirmation comes from two fifty-state ACS tasks: ACSIncome (1,655,429 records) and the full "
+              "ACSPublicCoverage replication (1,123,374 records), alongside the COMPAS reproduction. This is logged as deviation 5 (Annexure E).", B),
     Spacer(1, 10),
 ]
 amap = [
@@ -68,7 +77,7 @@ amap = [
     ["F", "Model cards for every model in the zoo, with tuning budget", "Appendix F"],
     ["G", "Complete run registry, including every excluded run and the reason", "Appendix G + full registry at the end of this record"],
     ["H", "Compute accounting and documented reduction decisions", "Appendix H"],
-    ["I", "Research diary (solo project)", "Appendix I"],
+    ["I", "Research diary (solo project: one diary)", "Appendix I"],
     ["(J)", "AI-use declaration (mandatory)", "Appendix J"],
     ["(K)", "CRediT contribution statement", "Appendix K"],
 ]

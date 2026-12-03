@@ -1,0 +1,111 @@
+{
+ "repo": "github.com/Aarushi1901-ai/fairness-frontier",
+ "n_problem": "Start with what everyone already knows: you cannot have calibration and equal error rates at the same time unless base rates are equal or the model is perfect. Then the twist: those theorems talk about the exact boundary, but real systems are never exactly fair or exactly unfair. The useful question is how far from fair you are forced to be. That distance is what I measured.",
+ "n_axes": "Define the two axes carefully. x is the difference in precision (PPV) between the groups; y is the sum of the FPR and FNR differences. Every decision rule is one point. I allow different thresholds per group and randomisation, which is what post-processing methods do. The accuracy floor matters: without it, 'reject everyone' would be perfectly fair and useless.",
+ "n_hyp": "These four hypotheses and their tests were written down and committed to git before I downloaded the ACS data. That is the pre-registration. If asked why: so I could not choose tests after seeing results.",
+ "n_chould": "Be ready to derive this at the whiteboard. Three lines: TP in terms of FNR, FP in terms of PPV, divide by the number of negatives. Then subtract the two groups' versions; the difference is proportional to pA − pB.",
+ "n_kmr": "Whiteboard version: write calibration in the large as (1−p)x + p·y = p. That is a line through (0,1) for every p. With balance both groups share x and y, so subtract the two lines: (pA − pB)(y − x − 1) = 0. Then the approximate bound comes from p = (x − e)/(1 − s) and bounding the difference term by term.",
+ "n_convex": "Mixing two rules for the same group mixes their FPR and TPR linearly, so per group the set is convex. But PPV is a ratio, so the picture in disparity space can bend. The counterexample uses exact ROC curves, so it is not sampling noise.",
+ "n_data": "ACS is the main task; COMPAS only had to be reproduced. The states give me fifty different base-rate gaps for free, which makes Δp an independent variable instead of a fixed fact.",
+ "n_pipeline": "Walk through left to right. Emphasise the two safeguards: AUC is matched on validation data only, and the frontier is traced on test data only.",
+ "n_auc": "Why matching: a weaker model looks fairer for free because the frontier moves with AUC. All models were tuned to 0.886 ± 0.005. Point at the group columns: every model ranks Black respondents less well than White ones. That turns out to matter for H2.",
+ "n_compas": "This was a blocking gate. My first attempt was off by up to 2.6 points because ProPublica's table uses a different population file. Reading their code and re-implementing it gave an exact match. The star is the actual COMPAS cut-off, which sits above the best achievable trade-off.",
+ "b_frontier": [
+  "d* = 0.109 (95 % CI 0.069–0.132)",
+  "Theory predicted 0.121: inside the interval",
+  "At predictive parity, the error-rate gap is at least 0.281",
+  "Δp = 0.099; 2,567 Black test respondents"
+ ],
+ "n_frontier": "Grey dots are every admissible rule; the black line is the frontier; the grey band is the bootstrap uncertainty; the dashed line is what theory predicts from just two numbers. The key number is d*, the closest the frontier gets to perfect fairness.",
+ "b_models": [
+  "0 of 25 model checks inside the frontier",
+  "Interventions: inside in 2 of 1,155 tests (chance level)",
+  "Reweighing moves along it: error gap 0.167 → 0.063",
+  "Pooled over states: model class shifts d* by ≤ 0.01, via the group AUC gap"
+ ],
+ "n_models": "Hollow markers are the five matched models at threshold 0.5; filled markers are the three interventions. None is below the band. Reweighing is the clearest case of relocation: it trades one kind of disparity for the other. Post-processing lands on the frontier; the reductions method sits above it.",
+ "b_atlas": [
+  "27 states (race), 50 (sex)",
+  "Frontier away from origin in 77 of 77 cases",
+  "corr(d*, Δp) = 0.75 (sex), 0.70 (race)",
+  "Small states: wide intervals, shown, not dropped"
+ ],
+ "n_atlas": "Each point is a state; the error bar is its 95 % interval. The solid line is the theory curve at the median AUC. Larger base-rate gaps push the frontier further from fairness, as the theorems say, and now we know by how much.",
+ "b_pred": [
+  "Prediction inside the CI: 98 % (sex), 93 % (race)",
+  "Mean residual -0.014 (sex), -0.025 (race)",
+  "H2: Rejected (sex), Rejected (race)",
+  "Theory: +1 AUC point shrinks d* by 0.001–0.006"
+ ],
+ "n_pred": "H2 is rejected in both. The missing piece is which group the model ranks worse: for race it is the lower-base-rate group (frontier pushed out); for sex it is the other way round (pulled in). The exchange rate comes from the theory model, holding base rates fixed: one AUC point removes very little. The cross-state slope is confounded, so do not quote it as causal.",
+ "b_noise": [
+  "Shift exceeds the model spread from 10 % under-recording",
+  "Spread across matched models: 0.016",
+  "Labels move the frontier; model class does not"
+ ],
+ "n_noise": "I recorded a fraction of one group's positive labels as negative, which is the kind of measurement bias Fogliato and colleagues describe for arrest data, and watched the frontier move. The grey band is all the room that model choice has.",
+ "b_rel": [
+  "All five models have the same AUC (0.886)",
+  "LR and MLP are calibrated for both groups",
+  "Trees and reweighing over-predict for Black respondents above 0.5",
+  "ECE alone hides this, so the reliability diagrams are shown too"
+ ],
+ "n_rel": "Matching AUC matches ranking, not calibration. This is why models at the same AUC and the same 0.5 threshold land at different points on the frontier.",
+ "b_cov": [
+  "27 race and 50 sex states",
+  "Frontier away from the origin in 77 of 77 cases",
+  "But the closed-form prediction fails here: inside the band in 9/27 and 18/50 states",
+  "Lower AUC (≈ 0.72–0.74): the binormal model is too pessimistic"
+ ],
+ "n_cov": "Same pipeline, unchanged settings, on public health coverage. Added after the main sweep and labelled as a deviation. The frontier and H1 replicate; the two-number prediction does not, which tells us its limit: it works for strong predictors, not weak ones.",
+ "n_sdg": "Rubric item: SDG alignment. The indicators are numbers I actually measured, not slogans.",
+ "b_bound": [
+  "The bound holds in every state and model",
+  "Actual Δp is 0.28–0.36 of the bound in CA (median 0.48–0.65 across states)",
+  "Reason: real scores are far from balanced (η ≈ 0.03–0.11)"
+ ],
+ "n_bound": "ε is calibration error, η is balance error, and the bound says how big the base-rate gap can be given those. Real models are nowhere near balanced, so the bound has lots of slack.",
+ "verdicts": [
+  [
+   "H1",
+   "Nothing inside the frontier",
+   "Supported",
+   "0/25 models and 0/15 interventions in CA; sweep: 0/675 race, 17/1217 sex"
+  ],
+  [
+   "H2",
+   "(Δp, AUC) determine the frontier",
+   "Rejected (sex) / Rejected (race)",
+   "F-test p < 0.001 (sex), < 0.001 (race)"
+  ],
+  [
+   "H3",
+   "Methods relocate, do not move",
+   "Qualified",
+   "Interventions only relocate; pooled over states, model class shifts d* by ≤ 0.01 via the group AUC gap"
+  ],
+  [
+   "H4",
+   "Labels move it more than models",
+   "Supported",
+   "From 10 % under-recording"
+  ]
+ ],
+ "n_verdict": "Read the verdict column only; the evidence is there if they ask.",
+ "b_limits": [
+  "Groups are administrative survey categories (RAC1P, SEX), not social realities",
+  "Income > $50k is a benchmark label, not a real decision",
+  "Binormal prediction is an approximation, and its bias is itself a finding",
+  "Compute reductions: 30k training rows, 200 resamples outside CA; three arms added after pre-registration, and labelled",
+  "23 states had too few Black respondents for the race analysis",
+  "HMDA (listed in the spec) not used: two fifty-state ACS tasks give the large-N evidence (deviation 5)",
+  "No deployment recommendation, by design"
+ ],
+ "n_limits": "Say these before the panel does. The group-definition point is the most important one ethically.",
+ "b_close": [
+  "Measured, not cited: d* = 0.109 in CA; +1 AUC point removes only 0.0034 of it",
+  "Fairness methods choose a point on the frontier; they do not move it",
+  "Next semester: intersectional groups, drift across years, abstention"
+ ],
+ "n_close": "Close on the measured quantity and the one-line takeaway. Then switch to the demo: run the COMPAS reproduction, then regenerate the headline figure from saved results."
+}

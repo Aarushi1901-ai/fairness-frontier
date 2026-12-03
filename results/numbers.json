@@ -2144,6 +2144,11 @@
    "4",
    "Second task, ACSPublicCoverage, added (California 3 seeds; other states 1 seed)",
    "Named as a primary task in spec 6.2; replication with the pre-registered settings unchanged"
+  ],
+  [
+   "5",
+   "HMDA mortgage data (spec 6.1, large-N confirmation) not used",
+   "Large-N confirmation comes from the two fifty-state ACS tasks instead (ACSIncome 1,655,429 and ACSPublicCoverage 1,123,374 records); no HMDA result is claimed anywhere"
   ]
  ],
  "log": [
@@ -2178,6 +2183,10 @@
   [
    "2 Dec 2026",
    "Audit against the specification; deviations 2\u20134 logged (5 sweep seeds, adversarial-debiasing arm, ACSPublicCoverage replication)"
+  ],
+  [
+   "4 Dec 2026",
+   "Second audit against the specification and rubric: deviation 5 (HMDA not used) logged; proofs completed with named assumptions and both degenerate cases; specification-to-record crosswalk added"
   ],
   [
    "2 Dec 2026",
